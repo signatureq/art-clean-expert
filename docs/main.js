@@ -47,3 +47,12 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('click', event => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
 window.matchMedia('(min-width: 701px)').addEventListener('change', event => { if (event.matches) menu.open = false; });
+
+const lessonVideos = document.querySelectorAll('.lesson-film video');
+for (const video of lessonVideos) {
+  video.addEventListener('play', () => {
+    for (const other of lessonVideos) {
+      if (other !== video && !other.paused) other.pause();
+    }
+  });
+}

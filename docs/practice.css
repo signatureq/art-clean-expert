@@ -45,8 +45,43 @@
 .practice-guide nav a:hover { text-decoration-color: currentColor; }
 
 .case-spread {
+  grid-template-areas: "preface film" "examples film";
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   align-items: start;
+  align-content: center;
+  row-gap: 1.4rem;
   padding-block: clamp(2.6rem, 4.6vw, 4.8rem);
+}
+.practice-zones .case-spread {
+  grid-template-areas: "film preface" "film examples";
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+}
+.case-preface { grid-area: preface; align-self: end; }
+.case-examples { grid-area: examples; }
+.lesson-film {
+  grid-area: film;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 20rem);
+}
+.lesson-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--ink);
+}
+.lesson-film figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: .55rem;
+  font-size: .92rem;
+  line-height: 1.35;
+}
+.lesson-film figcaption span:last-child {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .case-preface h2, .materials-copy h2 {
   max-width: 16ch;
@@ -100,10 +135,12 @@
 .practice-enrollment-inner .btn { flex: 0 0 auto; }
 
 @media (max-width: 46rem) {
-  .practice-opening-inner, .case-spread, .practice-materials {
+  .practice-opening-inner, .case-spread, .practice-zones .case-spread, .practice-materials {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
+  .case-spread, .practice-zones .case-spread { grid-template-areas: "preface" "film" "examples"; }
+  .lesson-film { width: min(100%, 16rem); }
   .practice-opening h1 { font-size: clamp(2.9rem, 10.1vw, 4rem); }
   .practice-opening-inner { padding-block: 2rem; gap: .9rem; }
   .practice-guide nav { margin-top: 1rem; }

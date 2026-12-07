@@ -45,7 +45,12 @@ function footer(current) {
 }
 
 for (const page of pages) {
-  const content = await readFile(path.join(root, 'src', 'sections', page.id + '.html'), 'utf8');
+  let content = await readFile(path.join(root, 'src', 'sections', page.id + '.html'), 'utf8');
+  // Browsers restrict local subtitle files when the site is opened from the ZIP.
+  for (const [attribute, file] of content.matchAll(/src="(assets\/video\/[\w-]+\.vtt)"/g)) {
+    const captions = await readFile(path.join(root, 'docs', file));
+    content = content.replace(attribute, `src="data:text/vtt;base64,${captions.toString('base64')}"`);
+  }
   // Embed the small silhouette so the original portrait is also masked in an offline ZIP.
   const portraitStyle = page.id === 'index'
     ? `<style>.portrait-window{--portrait-mask:url("data:image/svg+xml;base64,${(await readFile(path.join(root,'docs/assets/elena-silhouette.svg'))).toString('base64')}")}</style>`
