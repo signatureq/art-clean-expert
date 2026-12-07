@@ -1,21 +1,65 @@
-/* Portrait and opening lines share one editorial spread. */
-.author-page .portrait-spread {
+/* The portrait runs into the edge of the page like a photo in an interview. */
+.author-page .author-opening {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  grid-template-areas: "portrait intro" "portrait excerpt" "portrait links";
-  align-items: start;
-  column-gap: clamp(2rem, 5vw, 5rem);
-  row-gap: 1.25rem;
-  padding-block: clamp(2rem, 3.5vw, 3.6rem);
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  background: #e9edef;
 }
-.author-page .portrait-introduction { grid-area: intro; align-self: end; }
-.author-page .portrait-introduction h1,
+.author-page .author-photo { position: relative; }
+.author-page .author-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 17%;
+}
+.author-page .author-letter {
+  align-self: center;
+  padding: clamp(3rem, 5.4vw, 6.2rem) max(var(--gutter), calc((100vw - 1280px) / 2)) clamp(3rem, 5.4vw, 6.2rem) clamp(2.4rem, 5vw, 5.5rem);
+}
+.author-page .author-letter h1 {
+  font: 500 clamp(3rem, 5.55vw, 5.2rem)/.97 var(--sans);
+  letter-spacing: -.05em;
+}
+.author-page .author-letter p {
+  max-width: 41ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.05rem, 1.25vw, 1.18rem);
+  line-height: 1.55;
+}
+.author-page .author-letter blockquote {
+  max-width: 25ch;
+  margin-block: 1.3rem 1.5rem;
+  color: var(--accent);
+  font: italic 500 clamp(2.15rem, 3.2vw, 3.65rem)/1.06 var(--serif);
+  letter-spacing: -.027em;
+  text-wrap: pretty;
+}
+.author-page .author-story {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(2.4rem, 5.8vw, 6rem);
+  align-items: start;
+  padding-block: clamp(3rem, 5.3vw, 5.8rem);
+}
+.author-page .author-story h2 { max-width: 12ch; }
+.author-page .author-notes { max-width: 57ch; }
+.author-page .author-notes ol {
+  padding-inline-start: 1.45rem;
+  font-size: clamp(1.06rem, 1.35vw, 1.22rem);
+}
+.author-page .author-notes li { padding-inline-start: .45rem; line-height: 1.5; }
+.author-page .author-notes li + li { margin-top: .75rem; }
+.author-page .author-notes li::marker { color: var(--accent); }
+.author-page .author-notes p {
+  margin-block: 1.5rem .85rem;
+  color: var(--muted);
+}
 .enroll-page .enrollment-summary h1 {
   max-width: 13ch;
   font-size: clamp(3rem, 5.6vw, 5.45rem);
   line-height: .96;
 }
-.author-page .portrait-introduction p,
 .enroll-page .enrollment-summary p {
   max-width: 52ch;
   color: var(--muted);
@@ -23,38 +67,6 @@
   margin-top: 1rem;
   line-height: 1.46;
 }
-.author-page .portrait-print {
-  grid-area: portrait;
-  width: min(100%, 30rem);
-  align-self: center;
-  aspect-ratio: 1.06;
-  border-radius: 47% 47% 12% 19% / 42% 42% 11% 22%;
-}
-.author-page .portrait-print img { object-position: center 24%; }
-.author-page .portrait-excerpt {
-  grid-area: excerpt;
-  max-width: 26ch;
-  align-self: center;
-  color: var(--accent);
-  font: italic 500 clamp(2.15rem, 3.25vw, 3.5rem)/1.02 var(--serif);
-  letter-spacing: -.025em;
-  text-wrap: pretty;
-}
-.author-page .portrait-links {
-  grid-area: links;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .7rem 1.5rem;
-}
-.author-page .author-essay { padding-block: clamp(2.9rem, 4.7vw, 4.7rem); }
-.author-page .essay-heading { gap: clamp(2rem, 4.4vw, 4.4rem); }
-.author-page .essay-notes {
-  margin-top: clamp(1.8rem, 3.3vw, 3.3rem);
-  padding-top: clamp(1.4rem, 2.2vw, 2.2rem);
-  border-top: 1px solid var(--inside-line);
-}
-.author-page .cabinet-spread { padding-block: clamp(2rem, 3.4vw, 3.4rem); }
-.author-page .cabinet-print { width: min(100%, 17.5rem); aspect-ratio: 1.04; }
 
 /* Put the learning format, fee, payment options and contact route in one place. */
 .enroll-page .enrollment-cover {
@@ -79,9 +91,8 @@
 .enroll-page .enrollment-facts dd { color: var(--muted); line-height: inherit; }
 .enroll-page .enrollment-offer {
   grid-area: offer;
-  padding: clamp(1.7rem, 4vw, 4rem);
-  border-radius: 13% 25% 14% 12% / 15% 29% 14% 17%;
-  background: linear-gradient(105deg, #f3e4e9 8%, rgb(245 231 235 / 93%) 38%, rgb(247 234 238 / 65%)), url("assets/formulas.webp") center / cover;
+  padding: .4rem 0 .4rem clamp(1.7rem, 3.8vw, 4rem);
+  border-left: 1px solid var(--inside-line);
 }
 .enroll-page .enrollment-offer > p { max-width: 38ch; color: var(--muted); }
 .enroll-page .enrollment-offer > p:first-child { color: var(--ink); font-weight: 500; }
@@ -89,33 +100,16 @@
 .enroll-page .enrollment-price span { font: 400 .45em/1 var(--sans); }
 .enroll-page .enrollment-offer .btn { margin: 1.25rem 0 .65rem; }
 .enroll-page .enrollment-offer .enrollment-message { font-size: .96rem; line-height: 1.45; }
-.enroll-page .enroll-format, .enroll-page .answers-spread { padding-block: clamp(2.8rem, 4.4vw, 4.6rem); }
-.enroll-page .enroll-questions .answers-spread { display: block; }
-.enroll-page .enroll-questions .enroll-answers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
-  gap: clamp(1.5rem, 3.5vw, 3.5rem);
-  margin-top: clamp(1.6rem, 2.8vw, 2.8rem);
-}
-.enroll-page .enroll-questions .enroll-answers > div {
-  margin: 0;
-  padding-top: .95rem;
-  border-top: 1px solid var(--inside-line);
-}
+.enroll-page .answers-spread { padding-block: clamp(2.8rem, 4.4vw, 4.6rem); }
 
 @media (max-width: 44rem) {
-  .author-page .portrait-spread {
-    grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
-    grid-template-areas: "intro intro" "portrait excerpt" "links links";
-    gap: 1.2rem 1.05rem;
-    padding-block: 1.8rem 2.2rem;
-  }
-  .author-page .portrait-introduction h1, .enroll-page .enrollment-summary h1 { font-size: clamp(2.7rem, 9.5vw, 4rem); }
-  .author-page .portrait-print { width: 100%; aspect-ratio: .79; }
-  .author-page .portrait-excerpt { font-size: clamp(1.65rem, 5.2vw, 2.4rem); }
-  .author-page .portrait-links { gap: .65rem 1.2rem; }
-  .author-page .essay-heading { gap: 1.1rem; }
-  .author-page .cabinet-print { width: min(76%, 16rem); }
+  .author-page .author-opening { grid-template-columns: 1fr; }
+  .author-page .author-photo { height: clamp(12.5rem, 55vw, 21rem); }
+  .author-page .author-letter { padding: 1.8rem var(--gutter) 2rem; }
+  .author-page .author-letter h1 { font-size: clamp(2.7rem, 9.5vw, 4rem); }
+  .author-page .author-story { grid-template-columns: 1fr; gap: 1.3rem; padding-block: 2.2rem; }
+  .author-page .author-story h2 { max-width: 18ch; }
+  .enroll-page .enrollment-summary h1 { font-size: clamp(2.7rem, 9.5vw, 4rem); }
   .enroll-page .enrollment-cover {
     grid-template-columns: 1fr;
     grid-template-areas: "summary" "offer" "facts";
@@ -123,9 +117,8 @@
     padding-block: 1.8rem 1.6rem;
   }
   .enroll-page .enrollment-summary p { margin-top: .65rem; }
-  .enroll-page .enrollment-offer { padding: 1.3rem 1.6rem; }
+  .enroll-page .enrollment-offer { padding: 1.1rem 0; border-left: 0; border-block: 1px solid var(--inside-line); }
   .enroll-page .enrollment-price { font-size: 4.25rem; }
   .enroll-page .enrollment-offer .btn { margin-top: .9rem; }
   .enroll-page .enrollment-facts > div { grid-template-columns: 6rem minmax(0,1fr); gap: .7rem; }
-  .enroll-page .enroll-questions .enroll-answers { grid-template-columns: 1fr; gap: 1.25rem; }
 }

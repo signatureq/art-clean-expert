@@ -1,99 +1,64 @@
 <div class="inside practice-page">
-  <section class="page-intro case-cover" aria-labelledby="practice-title">
-    <div class="container case-cover-layout">
-      <header class="case-cover-copy">
-        <h1 id="practice-title">Практика на семи моделях</h1>
-        <p>Я показываю комбинированную чистку на реальных моделях. Каждый из восьми этапов снят крупным планом, от начала до конца.</p>
-      </header>
-      <nav class="case-directory" id="practice-topics" aria-labelledby="case-directory-title">
-        <h2 id="case-directory-title">Что я показываю в кадре</h2>
-        <div class="case-directory-groups">
-          <div>
-            <h3>Чистка лица</h3>
-            <ul>
-              <li><a href="#problem-skin">Проблемная кожа</a></li>
-              <li><a href="#clear-skin">Кожа без воспалений и высыпаний</a></li>
-              <li><a href="#combination-skin">Комбинированная кожа с единичными комедонами</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Другие разборы</h3>
-            <ul>
-              <li><a href="#mens-facial">Мужская чистка</a></li>
-              <li><a href="#back">Чистка спины</a></li>
-              <li><a href="#intimate">Чистка интимной зоны</a></li>
-              <li><a href="#yellow-peel">Жёлтый ретиноловый пилинг</a></li>
-            </ul>
-          </div>
-        </div>
-      </nav>
-      <figure class="case-still-note">
-        <img src="assets/mask-bowl.webp" width="840" height="1050" alt="Миска с альгинатной смесью и шпателем" fetchpriority="high">
-        <figcaption><a class="link-inline" href="#alginate">Альгинатная маска</a><span>Отдельно показываю весь процесс замешивания, нанесения и снятия.</span></figcaption>
-      </figure>
-    </div>
-  </section>
+  <div class="container case-layout">
+    <header class="case-intro">
+      <h1 id="practice-title">Практика <em>на семи моделях</em></h1>
+      <p>Я сняла все восемь этапов крупным планом. Можно проследить за моими руками от очищения кожи до снятия маски.</p>
+    </header>
 
-  <div class="container case-spreads">
-    <section class="case-group" id="face" aria-labelledby="face-title">
-      <h2 id="face-title">Чистка лица</h2>
-      <p class="case-introduction">В этих трёх разборах я работаю с разным состоянием кожи. Их удобно смотреть вместе, чтобы сравнить, что я вижу при осмотре и как проходит сама процедура.</p>
-      <div class="case-entry" id="problem-skin">
-        <h3>Проблемная кожа</h3>
-        <p>Показываю комбинированную чистку для проблемной кожи. В теории мы рассматриваем воспалительные элементы на фотографиях, а здесь можно проследить за моей работой на модели.</p>
-      </div>
-      <div class="case-entry" id="clear-skin">
-        <h3>Кожа без воспалений и высыпаний</h3>
-        <p>В этом разборе показываю комбинированную чистку на коже без видимых воспалений. Можно сопоставить этот пример с предыдущим и проследить ту же последовательность этапов на другой коже.</p>
-      </div>
-      <div class="case-entry" id="combination-skin">
-        <h3>Комбинированная кожа с единичными комедонами</h3>
-        <p>На отдельном примере разбираю комбинированную кожу, на которой встречаются единичные комедоны. Здесь пригодится умение различать элементы, которые мы изучаем в теоретическом блоке.</p>
-      </div>
-      <a class="link-inline" href="program.html#inflammation">К теории о комедонах и воспалениях</a>
-    </section>
+    <section class="case-notes" id="practice-topics" aria-labelledby="case-directory-title">
+      <h2 id="case-directory-title">Что я показываю</h2>
 
-    <section class="case-group" id="body" aria-labelledby="body-title">
-      <h2 id="body-title">Мужская чистка и&nbsp;другие зоны</h2>
-      <p class="case-introduction">Если вы пока работаете только с лицом или редко принимаете мужчин, начните с этих примеров. Я выделила мужскую чистку и чистку спины в отдельный блок программы.</p>
-      <div class="case-entry" id="mens-facial">
-        <h3>Мужская чистка</h3>
-        <p>Как проходит процедура, когда у клиента борода или щетина? На модели показываю всю работу от очищения до снятия маски.</p>
-      </div>
-      <div class="case-entry" id="back">
-        <h3>Чистка спины</h3>
-        <p>Разбираю протокол чистки спины как самостоятельной услуги. Этот разбор подойдёт тем, кто хочет расширить свой прайс.</p>
-      </div>
-      <div class="case-entry" id="intimate">
-        <h3>Чистка интимной зоны</h3>
-        <p>В практическую часть курса я также включила чистку интимной зоны.</p>
-      </div>
-      <a class="link-inline" href="program.html#zones">К блоку о мужской чистке и чистке спины</a>
+      <details class="case-fold" name="practice-group" open>
+        <summary id="face-title">Чистка лица</summary>
+        <dl class="case-examples" id="face">
+          <div id="problem-skin">
+            <dt>Проблемная кожа</dt>
+            <dd>Показываю комбинированную чистку на модели с высыпаниями.</dd>
+          </div>
+          <div id="clear-skin">
+            <dt>Кожа без воспалений</dt>
+            <dd>Сравните этот урок с первым и посмотрите, как меняется ход чистки.</dd>
+          </div>
+          <div id="combination-skin">
+            <dt>Комбинированная кожа</dt>
+            <dd>Разбираю случай с единичными комедонами.</dd>
+          </div>
+        </dl>
+      </details>
+
+      <details class="case-fold" name="practice-group">
+        <summary id="body-title">Мужская чистка и&nbsp;другие зоны</summary>
+        <dl class="case-examples" id="body">
+          <div id="mens-facial">
+            <dt>Мужская чистка</dt>
+            <dd>Показываю, как работаю, когда у клиента борода или щетина.</dd>
+          </div>
+          <div id="back">
+            <dt>Чистка спины</dt>
+            <dd>Для спины я показываю отдельный протокол.</dd>
+          </div>
+          <div id="intimate">
+            <dt>Интимная зона</dt>
+            <dd>Для чистки этой зоны я записала отдельный практический урок.</dd>
+          </div>
+        </dl>
+      </details>
+
+      <details class="case-fold" name="practice-group">
+        <summary id="materials-title">Маска и&nbsp;пилинг</summary>
+        <dl class="case-examples" id="materials">
+          <div id="alginate">
+            <dt>Альгинатная маска</dt>
+            <dd>Показываю, какой водой замешиваю альгинат и как наношу маску, чтобы снять её одним пластом.</dd>
+          </div>
+          <div id="yellow-peel">
+            <dt>Жёлтый ретиноловый пилинг</dt>
+            <dd>Этой процедуре я посвятила <a class="link-inline" href="program.html#peeling">бонусный урок</a>.</dd>
+          </div>
+        </dl>
+      </details>
+
+      <a class="link-inline case-next" href="enroll.html">Стоимость и запись на курс</a>
     </section>
   </div>
-
-  <section class="case-materials" id="materials" aria-labelledby="materials-title">
-    <div class="container case-materials-layout">
-      <div class="case-materials-photo">
-        <h2 id="materials-title">Маска и пилинг</h2>
-        <img src="assets/formulas.webp" width="1440" height="960" alt="Текстуры густой маски и прозрачного геля" loading="lazy" decoding="async">
-      </div>
-      <div class="case-materials-lessons">
-        <div class="case-entry" id="alginate">
-          <h3>Альгинатная маска</h3>
-          <p>Какой водой замешать альгинат и какой должна получиться смесь? Как нанести маску, чтобы края удержались при снятии? Показываю движения шпателя крупным планом. Вы увидите, как я замешиваю маску, наношу и снимаю её одним пластом.</p>
-          <a class="link-inline" href="program.html#mask">К блоку об альгинате</a>
-        </div>
-        <div class="case-entry" id="yellow-peel">
-          <h3>Жёлтый ретиноловый пилинг</h3>
-          <p>Если вы пока опасаетесь работать с жёлтым пилингом, я подготовила отдельный разбор. В нём рассказываю, что важно для безопасной работы с этой процедурой.</p>
-          <a class="link-inline" href="program.html#peeling">О бонусном уроке</a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <footer class="inside-next container">
-    <p>Как проходит обучение</p>
-    <a class="btn" href="enroll.html">Как получить доступ</a>
-  </footer>
 </div>

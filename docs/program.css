@@ -1,220 +1,122 @@
-.program-page {
-  --chapter-gap: clamp(2.25rem, 5vw, 5.25rem);
-  --chapter-pad: clamp(2rem, 3.4vw, 3.7rem);
-}
-
-.program-page .syllabus-intro {
-  background: #f3e8e7;
-  border-radius: 0 0 12% 0 / 0 0 6% 0;
-}
-.syllabus-cover {
-  position: relative;
+.syllabus-cover { background: #f3eaea; }
+.syllabus-opening {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, .66fr) minmax(0, 1.03fr);
-  grid-template-areas: "heading photo index";
-  align-items: center;
-  gap: clamp(1.7rem, 3.5vw, 3.9rem);
-  padding-block: clamp(1.8rem, 2.8vw, 3rem);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: start;
+  gap: clamp(2.5rem, 8vw, 8rem);
+  padding-block: clamp(2.2rem, 4vw, 4.2rem);
 }
-.syllabus-heading { grid-area: heading; }
-.program-page .course-imprint {
-  font: italic 600 clamp(1.35rem, 2vw, 1.85rem)/1.1 var(--serif);
-  color: var(--accent);
+.syllabus-intro h1 {
+  max-width: 10ch;
+  font: 500 clamp(3.4rem, 6.6vw, 6.6rem)/.95 var(--sans);
+  letter-spacing: -.065em;
 }
-.program-page .syllabus-heading h1 {
-  max-width: 13ch;
-  margin: .55rem 0 1rem;
-  font-size: clamp(3rem, 4.9vw, 5.2rem);
-  letter-spacing: -.05em;
-}
-.program-page .syllabus-lead {
-  max-width: 41ch;
+.syllabus-intro p {
+  max-width: 43ch;
+  margin-top: 1.3rem;
   color: var(--muted);
-  font-size: clamp(1rem, 1.22vw, 1.15rem);
-  line-height: 1.54;
+  font-size: clamp(1.05rem, 1.32vw, 1.3rem);
+  line-height: 1.52;
 }
-.syllabus-photo {
-  grid-area: photo;
-  justify-self: center;
-  width: min(100%, 16rem);
-  aspect-ratio: .79;
-  overflow: hidden;
-  border-radius: 51% 49% 35% 18% / 39% 39% 24% 15%;
-}
-.syllabus-photo img, .formula-still img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.syllabus-photo img { object-position: 50% 35%; }
-.syllabus-index { grid-area: index; min-width: 0; }
-.program-page .syllabus-index h2 {
-  margin-bottom: .45rem;
-  font: italic 600 clamp(1.8rem, 2.6vw, 2.55rem)/1 var(--serif);
+.syllabus-index h2 {
+  margin-bottom: .65rem;
+  font: italic 500 clamp(1.9rem, 2.45vw, 2.65rem)/1.07 var(--serif);
   color: var(--accent);
 }
 .syllabus-index ol {
-  padding: 0;
-  list-style: none;
-  counter-reset: chapter;
+  margin: 0;
+  padding-left: 1.8rem;
+  list-style-type: decimal-leading-zero;
 }
-.syllabus-index li { counter-increment: chapter; }
-.syllabus-index li a {
-  display: flex;
-  align-items: baseline;
-  gap: .75rem;
-  min-height: 31px;
-  padding: .25rem 0;
-  font-weight: 500;
-  line-height: 1.4;
-}
-.syllabus-index li a::before {
-  content: counter(chapter, decimal-leading-zero);
-  flex: 0 0 1.6rem;
+.syllabus-index li { padding-left: .55rem; }
+.syllabus-index li::marker {
   color: var(--accent);
+  font-size: .84rem;
   font-variant-numeric: tabular-nums;
-  font-size: .9rem;
-  font-weight: 400;
 }
-.syllabus-index li + li { border-top: 1px solid #d8c6cc; }
+.syllabus-index li a {
+  display: block;
+  width: fit-content;
+  padding-block: .21rem;
+  font-weight: 500;
+  line-height: 1.48;
+}
 .syllabus-index a:hover, .syllabus-index a:focus-visible {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .2em;
+  text-underline-offset: .22em;
 }
 .syllabus-extra {
   display: inline-block;
-  margin-top: .55rem;
-  padding: .15rem 0;
+  margin: .55rem 0 0 2.35rem;
   color: var(--accent);
-  font-weight: 500;
   text-decoration: underline;
-  text-underline-offset: .24em;
   text-decoration-color: #b690a0;
+  text-underline-offset: .24em;
 }
 
-.chapter-pair, .formulas-layout {
+.syllabus-lessons { padding-block: clamp(.8rem, 2vw, 2.2rem); }
+.syllabus-lesson {
   display: grid;
-  align-items: start;
-  gap: var(--chapter-gap);
-  padding-block: var(--chapter-pad);
+  grid-template-columns: minmax(2.4rem, .15fr) minmax(0, .93fr) minmax(0, 1.04fr);
+  align-items: baseline;
+  gap: clamp(1.1rem, 3.4vw, 3.6rem);
+  padding-block: clamp(1.55rem, 2.7vw, 2.8rem);
 }
-.chapter-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.course-chapter { min-width: 0; }
-.program-page .chapter-label {
-  margin-bottom: .45rem;
+.syllabus-lesson + .syllabus-lesson { border-top: 1px solid var(--inside-line); }
+.lesson-number {
   color: var(--accent);
-  font-size: .92rem;
-  font-weight: 500;
+  font: italic 500 clamp(1.75rem, 2.7vw, 2.8rem)/1 var(--serif);
+  font-variant-numeric: lining-nums;
 }
-.program-page .course-chapter h2 {
-  max-width: 21ch;
-  margin-bottom: .75rem;
-  font-size: clamp(1.75rem, 2.65vw, 2.75rem);
-  line-height: 1.07;
-  letter-spacing: -.04em;
+.syllabus-lesson h2 {
+  max-width: 18ch;
+  font-size: clamp(1.65rem, 2.65vw, 2.9rem);
+  line-height: 1.06;
 }
-.program-page .course-chapter > p:not(.chapter-label), .chapter-questions {
-  max-width: 63ch;
+.syllabus-lesson p, .syllabus-closing p:not(.bonus-label) {
+  max-width: 62ch;
   color: var(--muted);
-  font-size: clamp(1rem, 1.12vw, 1.08rem);
+  font-size: clamp(1rem, 1.12vw, 1.1rem);
 }
-.program-page .course-chapter > p:not(.chapter-label) + p { margin-top: .75rem; }
-.program-page .chapter-questions { padding-left: 1.1rem; margin-top: .75rem; }
-.chapter-questions li { padding-left: .1rem; }
-.chapter-questions li + li { margin-top: .4rem; }
-.chapter-questions li::marker { color: var(--mauve); }
-.program-page .course-chapter:target h2 { color: var(--accent); }
-.formulas-spread {
-  background: #f2e7e4;
-  border-radius: 9% 0 0 0 / 6% 0 0 0;
-}
-.formulas-layout {
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, .47fr) minmax(0, .96fr);
-  grid-template-areas: "acids still mask";
-  gap: clamp(1.75rem, 3.6vw, 4rem);
-  align-items: center;
-}
-.formulas-layout #acids { grid-area: acids; }
-.formulas-layout #mask { grid-area: mask; }
-.formula-still {
-  grid-area: still;
-  width: 100%;
-  aspect-ratio: .68;
-  overflow: hidden;
-  border-radius: 54% 46% 41% 47% / 41% 44% 56% 59%;
-}
-.formula-still img { object-position: 53% 54%; }
-.models-spread { background: #503943; color: #fffaf7; }
-.models-spread .chapter-label { color: #f2cbdb; }
-.program-page .models-spread .course-chapter > p:not(.chapter-label) { color: #f4e4e9; }
-.models-spread .link-inline {
-  display: inline-block;
-  margin-top: 1rem;
-  color: #fff5f9;
-  text-decoration-color: #c69cac;
-}
-.program-page .models-spread .course-chapter:target h2 { color: #f7cada; }
-.syllabus-bonus {
+.syllabus-lesson:target h2 { color: var(--accent); }
+.syllabus-lesson .link-inline { display: inline-block; margin-top: .65rem; }
+.syllabus-bonus { background: #efe4e8; }
+.syllabus-closing {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
-  gap: var(--chapter-gap);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(2.5rem, 8vw, 8rem);
   align-items: center;
-  padding-block: var(--chapter-pad);
+  padding-block: clamp(2rem, 3.8vw, 4rem);
 }
-.syllabus-enroll { justify-self: center; display: grid; justify-items: start; gap: .4rem; }
-.syllabus-enroll p { color: var(--muted); }
-.syllabus-enroll strong {
-  font: 500 clamp(2.8rem, 4.3vw, 4.6rem)/1 var(--serif);
+.syllabus-closing h2 {
+  max-width: 21ch;
+  margin: .45rem 0 .85rem;
+  font-size: clamp(2.1rem, 3.4vw, 3.8rem);
+}
+.bonus-label {
   color: var(--accent);
-  letter-spacing: -.045em;
+  font: italic 500 1.5rem/1.1 var(--serif);
 }
-.syllabus-enroll .btn { margin: .35rem 0; }
-.syllabus-enroll .link-inline { font-size: .94rem; }
+.syllabus-enroll { justify-self: center; display: grid; justify-items: start; gap: .55rem; }
+.syllabus-enroll strong {
+  font: 500 clamp(2.7rem, 4vw, 4rem)/1 var(--serif);
+  color: var(--accent);
+  letter-spacing: -.035em;
+}
+.syllabus-enroll .btn { margin-top: .4rem; }
 
-@media (min-width: 701px) and (max-width: 960px) {
-  .syllabus-cover {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, .85fr);
-    grid-template-areas: "heading index" "photo index";
-    gap: 1rem 2rem;
-  }
-  .syllabus-photo { justify-self: start; width: 9rem; aspect-ratio: 1.5; }
-  .syllabus-photo img { object-position: 50% 27%; }
-  .formulas-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "acids mask" "acids still";
-    align-items: start;
-    gap: 1.15rem var(--chapter-gap);
-  }
-  .formula-still { width: 10rem; aspect-ratio: 1.7; justify-self: end; }
-}
 @media (max-width: 700px) {
-  .syllabus-cover {
-    grid-template-columns: 1fr;
-    grid-template-areas: "heading" "index";
-    gap: 1.4rem;
-    padding-block: 1.55rem 1.7rem;
+  .syllabus-opening, .syllabus-closing { grid-template-columns: 1fr; gap: 1.6rem; }
+  .syllabus-intro h1 { max-width: 11ch; font-size: clamp(3rem, 11vw, 4.5rem); }
+  .syllabus-intro p { margin-top: .95rem; }
+  .syllabus-index li a { padding-block: .35rem; }
+  .syllabus-lesson {
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+    gap: .55rem .85rem;
+    padding-block: 1.5rem;
   }
-  .program-page .syllabus-heading h1 {
-    max-width: none;
-    padding-right: 88px;
-    margin-bottom: .8rem;
-    font-size: clamp(2.4rem, 8.5vw, 3.4rem);
-  }
-  .syllabus-photo {
-    position: absolute;
-    grid-area: auto;
-    top: 1.5rem;
-    right: 0;
-    width: 75px;
-    aspect-ratio: .83;
-  }
-  .syllabus-index li a { min-height: 36px; padding-block: .4rem; }
-  .chapter-pair, .syllabus-bonus { grid-template-columns: 1fr; gap: 1.75rem; }
-  .chapter-pair > .course-chapter + .course-chapter { border-top: 1px solid #dfcfd4; padding-top: 1.55rem; }
-  .models-spread .chapter-pair > .course-chapter + .course-chapter { border-color: #795b68; }
-  .formulas-layout { grid-template-columns: 1fr; grid-template-areas: "acids" "still" "mask"; gap: 1.5rem; }
-  .formula-still { width: min(100%, 26rem); aspect-ratio: 2; justify-self: center; border-radius: 20% 22% 12% 16% / 35% 33% 24% 24%; }
-  .program-page .course-chapter h2 { max-width: 24ch; font-size: clamp(1.75rem, 7.3vw, 2.45rem); }
+  .lesson-number { font-size: 1.6rem; }
+  .syllabus-lesson h2 { max-width: 22ch; font-size: clamp(1.65rem, 6.6vw, 2.25rem); }
+  .syllabus-lesson > :nth-child(3) { grid-column: 2; }
   .syllabus-enroll { justify-self: start; }
 }
