@@ -4,11 +4,11 @@ import path from 'node:path';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const pages = [
-  { id: 'index', title: 'ART CLEAN EXPERT', nav: 'О курсе', description: 'Курс lena_kosmoc по комбинированной чистке лица. Семь моделей, восемь этапов и подробный показ практики.' },
-  { id: 'program', title: 'Программа курса', nav: 'Программа', description: 'Шесть учебных блоков и урок о жёлтом пилинге. Посмотрите, какие темы разбирает Елена.' },
-  { id: 'practice', title: 'Практика на моделях', nav: 'Практика', description: 'Восемь этапов чистки крупным планом. Какие случаи и процедуры вошли в практику ART CLEAN EXPERT.' },
-  { id: 'author', title: 'О преподавателе', nav: 'Об авторе', description: 'Елена и её подход к обучению комбинированной чистке лица.' },
-  { id: 'enroll', title: 'Формат обучения и запись', nav: 'Запись', description: 'Как проходит онлайн-курс ART CLEAN EXPERT, что входит в стоимость и как записаться.' },
+  { id: 'index', title: 'ART CLEAN EXPERT', nav: 'О курсе', description: 'На моём курсе по комбинированной чистке лица я показываю все восемь этапов на семи реальных моделях.' },
+  { id: 'program', title: 'Программа курса', nav: 'Программа', description: 'Я собрала шесть учебных блоков о комбинированной чистке и отдельный урок о жёлтом пилинге.', layout: 'program.css' },
+  { id: 'practice', title: 'Практика на моделях', nav: 'Практика', description: 'Показываю восемь этапов чистки крупным планом. Посмотрите, какие случаи и процедуры я включила в практику.', layout: 'practice.css' },
+  { id: 'author', title: 'Обо мне', nav: 'Обо мне', description: 'Меня зовут Елена. Рассказываю, какие ошибки я допускала в начале практики и почему посвятила курс комбинированной чистке.', layout: 'author-enroll.css' },
+  { id: 'enroll', title: 'Формат обучения и запись', nav: 'Запись', description: 'Рассказываю, как проходит мой курс ART CLEAN EXPERT, что входит в стоимость и как записаться через директ.', layout: 'author-enroll.css' },
 ];
 
 function brand() {
@@ -38,7 +38,7 @@ function footer(current) {
   return `<footer class="foot"><div class="container foot-inner">
     <div class="foot-brand">${brand()}<p>ART CLEAN EXPERT</p></div>
     <nav class="foot-nav" aria-label="Разделы сайта">${links(current, true)}</nav>
-    <a class="foot-contact" href="https://www.instagram.com/lena_kosmoc/" target="_blank" rel="noopener noreferrer">Профиль Елены</a>
+    <a class="foot-contact" href="https://www.instagram.com/lena_kosmoc/" target="_blank" rel="noopener noreferrer">Мой профиль</a>
   </div></footer>`;
 }
 
@@ -55,7 +55,7 @@ for (const page of pages) {
   <title>${page.title} — lena_kosmoc</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">${page.id === 'index' ? '' : '<link rel="stylesheet" href="interior.css">'}
+  <link rel="stylesheet" href="style.css">${page.layout ? `<link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="${page.layout}">` : ''}
   ${portraitStyle}<script src="main.js" defer></script>
 </head><body class="route-${page.id}" id="top">${header(page.id)}
 <main id="main">${content}</main>${footer(page.id)}

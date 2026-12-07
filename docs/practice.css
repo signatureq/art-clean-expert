@@ -1,0 +1,137 @@
+.case-cover {
+  background: linear-gradient(110deg, #f8ede7 0%, #f8edf0 70%, #f6e8ed 100%);
+  border-radius: 0 0 9% 0 / 0 0 2.4rem 0;
+}
+
+.case-cover-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-areas: "intro directory" "note directory";
+  align-items: start;
+  column-gap: clamp(2.5rem, 5.3vw, 5.6rem);
+  row-gap: 1.3rem;
+  padding-block: clamp(2.1rem, 3.4vw, 3.7rem);
+}
+.case-cover-copy { grid-area: intro; }
+.practice-page .case-cover h1 {
+  font-size: clamp(3rem, 4.65vw, 4.9rem);
+  max-width: 13ch;
+  line-height: .96;
+}
+.case-cover-copy p {
+  max-width: 44ch;
+  margin-top: 1.05rem;
+  font-size: clamp(1.03rem, 1.28vw, 1.17rem);
+  color: var(--muted);
+}
+.case-directory { grid-area: directory; align-self: center; }
+.practice-page .case-directory h2 {
+  font: italic 500 clamp(2.25rem, 3.25vw, 3.5rem)/1.02 var(--serif);
+  letter-spacing: -.035em;
+  color: var(--accent);
+}
+.case-directory-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2.6rem);
+  margin-top: 1.35rem;
+}
+.practice-page .case-directory-groups h3 {
+  color: var(--muted);
+  font: 500 .94rem/1.3 var(--sans);
+  letter-spacing: 0;
+  margin-bottom: .35rem;
+}
+.case-directory ul { list-style: none; padding: 0; }
+.case-directory li + li { border-top: 1px solid #d9c6cd; }
+.case-directory li a {
+  display: block;
+  padding: .6rem 0;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.case-directory li a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.case-still-note {
+  grid-area: note;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  max-width: 28rem;
+}
+.case-still-note img {
+  width: clamp(5rem, 7vw, 7.5rem);
+  aspect-ratio: 1.25;
+  height: auto;
+  object-fit: cover;
+  border-radius: 50% 45% 45% 32%;
+}
+.case-still-note figcaption { flex: 1; }
+.case-still-note span { display: block; margin-top: .2rem; color: var(--muted); line-height: 1.4; font-size: .95rem; }
+
+.case-spreads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2.75rem, 7vw, 7.25rem);
+  padding-block: clamp(2.1rem, 4vw, 4.2rem);
+}
+.practice-page .case-group h2, .practice-page .case-materials h2 {
+  font-size: clamp(2.15rem, 3.05vw, 3.25rem);
+}
+.case-group .case-introduction { margin: .85rem 0 1.2rem; max-width: 58ch; }
+.case-entry { padding-block: 1.05rem; border-top: 1px solid #e3d3d9; }
+.case-entry p { max-width: 63ch; margin-top: .45rem; color: var(--muted); }
+.case-group > .link-inline { display: inline-block; margin-top: .5rem; }
+.practice-page :is(.case-entry, .case-group, .case-materials):target > :is(h2,h3) { color: var(--accent); }
+.case-materials { background: #f3e7e9; }
+.case-materials-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+  gap: clamp(2rem, 5vw, 5.2rem);
+  padding-block: clamp(2rem, 3.5vw, 3.5rem);
+  align-items: center;
+}
+.case-materials-photo img {
+  margin-top: 1rem;
+  width: 100%;
+  height: clamp(8rem, 16vw, 14rem);
+  object-fit: cover;
+  border-radius: 26% 9% 28% 7% / 43% 17% 42% 13%;
+}
+.case-materials-lessons .case-entry:first-child { border: 0; padding-top: 0; }
+.case-materials-lessons .case-entry:last-child { padding-bottom: 0; }
+.case-materials-lessons .link-inline { display: inline-block; margin-top: .7rem; }
+.practice-page .inside-next { margin-bottom: 0; border-top: 0; }
+
+@media (max-width: 55rem) {
+  .case-cover-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(11rem, .57fr);
+    grid-template-areas: "intro note" "directory directory";
+    gap: 1.4rem 1.8rem;
+  }
+  .case-still-note { align-self: center; }
+  .case-still-note img { width: 5rem; }
+  .case-still-note span { font-size: .92rem; }
+  .case-directory-groups { margin-top: 1rem; }
+  .case-directory li a { padding-block: .72rem; }
+  .case-spreads { column-gap: 2rem; }
+}
+@media (max-width: 40rem) {
+  .case-cover-layout, .case-spreads, .case-materials-layout { grid-template-columns: 1fr; }
+  .case-cover-layout { grid-template-areas: "intro" "directory" "note"; padding-block: 1.8rem; }
+  .practice-page .case-cover h1 { font-size: clamp(2.7rem, 10.5vw, 4.1rem); }
+  .case-cover-copy p { margin-top: .75rem; }
+  .case-still-note { margin-top: .3rem; }
+  .case-spreads { row-gap: 2.15rem; }
+  .case-materials-layout { gap: 1.35rem; }
+  .case-materials-photo img { height: 8rem; }
+}
+@media (max-width: 28rem) {
+  .case-directory-groups { grid-template-columns: 1fr; row-gap: .95rem; }
+  .case-directory li a { min-height: 2.65rem; padding-block: .65rem; }
+  .practice-page .case-directory h2 { font-size: 2.05rem; }
+}
