@@ -4,15 +4,17 @@ import path from 'node:path';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const pages = [
-  { id: 'index', title: 'ART CLEAN EXPERT', nav: 'О курсе', description: 'На моём курсе по комбинированной чистке лица я показываю все восемь этапов на семи реальных моделях.' },
+  { id: 'index', title: 'Курс комбинированной чистки лица', nav: 'О курсе', description: 'На моём курсе по комбинированной чистке лица я показываю все восемь этапов на семи реальных моделях.' },
   { id: 'program', title: 'Программа курса', nav: 'Программа', description: 'Я собрала шесть учебных блоков о комбинированной чистке и отдельный урок о жёлтом пилинге.', layout: 'program.css' },
   { id: 'practice', title: 'Практика на моделях', nav: 'Практика', description: 'На семи моделях я показываю восемь этапов чистки крупным планом. Сравните мою работу с разными состояниями кожи, мужскую чистку и чистку спины.', layout: 'practice.css' },
   { id: 'author', title: 'Обо мне', nav: 'Обо мне', description: 'Я Елена, косметолог и автор ART CLEAN EXPERT. Рассказываю, как отзывы клиенток помогли мне пересмотреть выбор пилингов и чему я теперь учу на курсе.', layout: 'author-enroll.css' },
   { id: 'enroll', title: 'Формат обучения и запись', nav: 'Запись', description: 'Рассказываю, как проходит мой курс ART CLEAN EXPERT, что входит в стоимость и как записаться через директ.', layout: 'author-enroll.css' },
 ];
 
+const siteName = 'Art Clean Expert';
+const brandMark = 'assets/ac-monogram.svg';
 function brand() {
-  return '<a class="brand" href="index.html" aria-label="lena_kosmoc, главная"><img src="assets/mark.svg" width="36" height="38" alt=""><span>lena_kosmoc</span></a>';
+  return `<a class="brand" href="index.html" aria-label="${siteName}, главная"><img src="${brandMark}" width="40" height="40" alt=""><span class="brand-name" lang="en">Art Clean <span>Expert</span></span></a>`;
 }
 
 function links(current, all) {
@@ -36,9 +38,9 @@ function header(current) {
 
 function footer(current) {
   return `<footer class="foot"><div class="container foot-inner">
-    <div class="foot-brand">${brand()}<p>ART CLEAN EXPERT</p></div>
+    ${brand()}
     <nav class="foot-nav" aria-label="Разделы сайта">${links(current, true)}</nav>
-    <a class="foot-contact" href="https://www.instagram.com/lena_kosmoc/" target="_blank" rel="noopener noreferrer">Мой профиль</a>
+    <a class="foot-contact" href="https://www.instagram.com/lena_kosmoc/" target="_blank" rel="noopener noreferrer">Мой профиль @lena_kosmoc</a>
   </div></footer>`;
 }
 
@@ -52,8 +54,8 @@ for (const page of pages) {
 <html lang="ru"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf8f6"><meta name="description" content="${page.description}">
-  <title>${page.title} — lena_kosmoc</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <title>${page.id === 'index' ? siteName + ' — ' + page.title : page.title + ' — ' + siteName}</title>
+  <link rel="icon" href="${brandMark}" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">${page.layout ? `<link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="${page.layout}">` : ''}
   ${portraitStyle}<script src="main.js" defer></script>
