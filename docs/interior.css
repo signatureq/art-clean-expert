@@ -1,0 +1,186 @@
+/* Editorial layouts for the four course reading pages. */
+.inside {
+  --inside-blush: #f7eaf0;
+  --inside-line: #e6d9df;
+  --inside-purple: #794d70;
+  color: var(--ink, #33282d);
+  font-family: var(--sans, "Rubik", sans-serif);
+}
+.inside :where(h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote) { margin: 0; }
+.inside :where(h1, h2, h3) { color: inherit; text-wrap: balance; }
+.inside .page-intro { position: relative; }
+.inside .page-intro h1 {
+  max-width: 13ch;
+  font-family: var(--sans, "Rubik", sans-serif);
+  font-size: clamp(3.35rem, 6.8vw, 6.7rem);
+  font-weight: 500;
+  line-height: .96;
+  letter-spacing: -.04em;
+}
+.inside .inside-intro-text > p {
+  max-width: 39ch;
+  margin: clamp(1.35rem, 2.5vw, 2.1rem) 0;
+  color: var(--muted, #68595f);
+  font-size: clamp(1.06rem, 1.4vw, 1.32rem);
+  line-height: 1.55;
+}
+.inside .inside-intro-text a, .inside .inside-next a { width: fit-content; }
+.inside .inside-print { overflow: hidden; background: #e8dedc; }
+.inside .inside-print img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.inside :where([id]) { scroll-margin-top: 6rem; }
+.inside h2 { font-size: clamp(1.92rem, 3.8vw, 3.75rem); font-weight: 500; line-height: 1.04; letter-spacing: -.045em; }
+.inside h3 { font-size: clamp(1.23rem, 1.75vw, 1.55rem); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; }
+.inside :where(p, li, dd) { line-height: 1.6; }
+.inside .inside-kicker { color: var(--inside-purple); font-size: .92rem; font-weight: 500; }
+.inside a:focus-visible { outline: 2px solid var(--inside-purple); outline-offset: 4px; }
+.inside .inside-split, .inside .practice-spread, .inside .portrait-spread, .inside .enroll-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(2.5rem, 8vw, 8rem);
+  padding-block: clamp(2.6rem, 5vw, 5.2rem);
+}
+.inside .inside-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.3rem;
+  padding-block: 2.4rem;
+  margin-bottom: clamp(2rem, 5vw, 5rem);
+  border-top: 1px solid var(--inside-line);
+}
+.inside .inside-next p { font-family: var(--serif, Georgia, serif); font-size: clamp(1.8rem, 3.5vw, 3.25rem); font-style: italic; line-height: 1.05; letter-spacing: -.035em; }
+
+/* The syllabus stays open, with its index alongside the reading column. */
+.inside .book-intro {
+  background: radial-gradient(ellipse at 75% 58%, #eedce6 0%, #fbf3f5 35%, transparent 68%);
+}
+.inside .book-print { width: min(100%, 22rem); aspect-ratio: 1 / 1.05; justify-self: center; border-radius: 48% 48% 12% 35% / 43% 46% 14% 34%; }
+.inside .book-print img { object-position: 50% 43%; }
+.inside .book-layout { display: grid; grid-template-columns: minmax(13rem, .67fr) minmax(0, 1.33fr); gap: clamp(3rem, 8vw, 8rem); padding-block: clamp(3.3rem, 6.5vw, 6.7rem); }
+.inside .book-index { align-self: start; position: sticky; top: 6rem; }
+.inside .book-index h2 { font-family: var(--serif, Georgia, serif); font-size: clamp(2.45rem, 3.5vw, 3.65rem); font-style: italic; }
+.inside .book-index ol { padding-left: 1.55rem; margin-top: 1.25rem; }
+.inside .book-index li { padding-left: .35rem; }
+.inside .book-index li::marker { color: var(--inside-purple); font-size: .89rem; font-variant-numeric: tabular-nums; }
+.inside .book-index a { display: inline-block; padding-block: .52rem; color: inherit; line-height: 1.3; text-decoration: none; }
+.inside .book-index a:is(:hover, :focus-visible) { color: var(--inside-purple); text-decoration: underline; text-underline-offset: .22em; }
+.inside .book-index .book-extra-link { margin-top: .55rem; color: var(--inside-purple); }
+.inside .book-chapter { max-width: 43rem; padding-block: clamp(1.75rem, 3.3vw, 3.1rem); border-top: 1px solid var(--inside-line); }
+.inside .book-chapter:first-child { padding-top: 0; border-top: 0; }
+.inside .book-chapter-still { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5rem, 27%); align-items: center; gap: 1.4rem; }
+.inside .book-chapter-still div > p:last-child { color: var(--muted, #68595f); font-size: 1.065rem; }
+.inside .mask-still { aspect-ratio: 3 / 5; border-radius: 48% 48% 15% 15% / 30% 30% 12% 12%; }
+.inside .book-chapter h2, .inside .book-bonus h2 { margin: .55rem 0 1rem; font-size: clamp(1.75rem, 3.05vw, 2.85rem); }
+.inside :is(.book-chapter,.book-bonus) > p:not(.inside-kicker), .inside .practice-topic > p, .inside .cabinet-spread p {
+  max-width: 62ch; color: var(--muted, #68595f); font-size: 1.065rem;
+}
+.inside :is(.book-chapter, .practice-topic, .cabinet-spread) .link-inline { display: inline-block; margin-top: 1.1rem; }
+.inside .book-bonus { margin-top: 1.1rem; padding: 1.45rem 0 1.5rem clamp(1.3rem, 2.5vw, 2.4rem); border-left: .28rem solid #ddb5ce; }
+
+/* Native section links let readers switch between the recorded topics. */
+.inside .practice-intro {
+  background: radial-gradient(ellipse at 68% 28%, #f8e9df 0%, #faf4ed 35%, transparent 71%);
+}
+.inside .practice-spread { grid-template-columns: 1.18fr .82fr; }
+.inside .practice-intro h1 { max-width: 12ch; }
+.inside .practice-print { justify-self: center; width: min(100%, 19.5rem); aspect-ratio: 5 / 6; border-radius: 50% 50% 44% 15% / 43% 43% 32% 14%; }
+.inside .practice-print img { object-position: 50% 48%; }
+.inside .practice-plate { justify-self: center; width: min(100%, 22rem); }
+.inside .practice-plate .practice-print { width: 100%; }
+.inside .practice-plate figcaption { margin-top: .5rem; color: var(--muted); font: italic 500 1.55rem/1.1 var(--serif); text-align: center; }
+.inside nav.practice-fast { display: flex; flex-direction: row; flex-wrap: wrap; gap: .45rem; }
+.inside .practice-reading { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(3.2rem, 6vw, 6rem); }
+.inside .practice-topic-picker { align-self: start; position: sticky; top: 6rem; }
+.inside .practice-topic-picker h2 { max-width: 10ch; }
+.inside .practice-links { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; margin-top: 1.55rem; }
+.inside .practice-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid #d5bdcc; border-radius: 3rem; color: #62485b; font-size: .96rem; line-height: 1.3; text-decoration: none; }
+.inside .practice-links a:is(:hover, :focus-visible) { border-color: var(--inside-purple); background: var(--inside-blush); }
+.inside .practice-topic + .practice-topic { margin-top: 2.65rem; padding-top: 2.65rem; border-top: 1px solid var(--inside-line); }
+.inside .practice-topic h2 { font-size: clamp(1.7rem, 3.05vw, 2.85rem); margin-bottom: 1rem; }
+.inside .practice-topic:target h2, .inside .book-chapter:target h2, .inside .book-bonus:target h2 { color: var(--inside-purple); }
+.inside .inside-list { padding-left: 1.2rem; margin-top: 1rem; }
+.inside .inside-list li { padding-left: .3rem; margin-block: .45rem; }
+.inside .inside-list li::marker { color: var(--inside-purple); }
+.inside .texture-print { width: 100%; height: clamp(10rem, 20vw, 16rem); margin-bottom: 1.65rem; border-radius: 1.25rem 4.5rem 1.25rem 1.25rem; }
+
+/* A portrait, one excerpt and short notes form the author's profile. */
+.inside .portrait-intro { background: radial-gradient(ellipse at 30% 50%, #f6e8ed 0%, #faf2f4 35%, transparent 74%); }
+.inside .portrait-spread { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.inside .portrait-print { justify-self: center; width: min(100%, 22.5rem); aspect-ratio: 3 / 4; border-radius: 49% 49% 8% 8% / 39% 39% 8% 8%; }
+.inside .portrait-print img { object-position: center; }
+.inside .author-essay { padding-block: clamp(3.1rem, 6.5vw, 6.8rem); }
+.inside .essay-heading { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.inside .essay-heading p { max-width: 56ch; color: var(--muted, #68595f); font-size: 1.1rem; }
+.inside .essay-quote { max-width: 57rem; margin: clamp(3rem, 6.5vw, 6.6rem) auto; text-align: center; }
+.inside .essay-quote blockquote { font: italic 500 clamp(2.4rem, 4.7vw, 4.6rem)/1.07 var(--serif, Georgia, serif); letter-spacing: -.038em; color: var(--inside-purple); text-wrap: balance; }
+.inside .essay-quote figcaption { margin-top: 1.15rem; color: var(--muted, #68595f); font-size: .96rem; }
+.inside .essay-notes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1.65rem, 4.1vw, 4rem); }
+.inside .essay-notes p { margin-top: .85rem; color: var(--muted, #68595f); }
+.inside .author-cabinet { background: #f6eced; }
+.inside .cabinet-spread { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(2.8rem, 4.5vw, 4.5rem); }
+.inside .cabinet-spread h2 { margin-bottom: 1.25rem; }
+.inside .cabinet-print { width: min(100%, 14.5rem); aspect-ratio: 3 / 3.5; justify-self: center; border-radius: 7% 45% 45% 45%; }
+.inside .cabinet-print img { object-position: 50% 8%; }
+
+/* One price and one direct contact route, followed by open answers. */
+.inside .enroll-intro { background: radial-gradient(ellipse at 75% 50%, #f2e3ec, #fcf6f7 42%, transparent 76%); }
+.inside .enroll-spread { grid-template-columns: 1.18fr .82fr; min-height: clamp(24rem, 39vw, 35rem); }
+.inside .inside-price { width: 100%; max-width: 24rem; justify-self: center; padding: clamp(2.6rem, 5vw, 4.3rem) 1.1rem; border-radius: 51% 49% 47% 53% / 47% 46% 54% 53%; color: #432e3d; background: #ecd6e3; text-align: center; }
+.inside .inside-price > p:first-child { font-size: .94rem; font-weight: 500; }
+.inside .inside-price strong { display: block; margin-block: .45rem .7rem; font: 500 clamp(3.6rem, 6.2vw, 6.1rem)/1 var(--serif, Georgia, serif); letter-spacing: -.06em; white-space: nowrap; }
+.inside .inside-price strong span { font-family: var(--sans, "Rubik", sans-serif); font-size: .48em; }
+.inside .inside-price > p:last-child { max-width: 19ch; margin-inline: auto; line-height: 1.4; }
+.inside .enroll-format, .inside .answers-spread { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(3.1rem, 6.1vw, 6.5rem); }
+.inside .format-list { padding: 0; list-style: none; counter-reset: lesson-part; }
+.inside .format-list li { counter-increment: lesson-part; display: grid; grid-template-columns: 2rem 1fr; gap: 1.35rem; }
+.inside .format-list li + li { margin-top: 1.9rem; }
+.inside .format-list li::before { content: counter(lesson-part); font: italic 500 2.65rem/1 var(--serif, Georgia, serif); color: var(--inside-purple); }
+.inside .format-list p { max-width: 55ch; margin-top: .45rem; color: var(--muted, #68595f); }
+.inside .enroll-questions { background: #f8f2f5; }
+.inside .enroll-answers > div + div { margin-top: 1.7rem; padding-top: 1.6rem; border-top: 1px solid var(--inside-line); }
+.inside .enroll-answers dt { font-size: clamp(1.19rem, 1.6vw, 1.47rem); line-height: 1.3; font-weight: 500; letter-spacing: -.025em; }
+.inside .enroll-answers dd { max-width: 59ch; margin-top: .65rem; color: var(--muted, #68595f); }
+
+@media (max-width: 58rem) {
+  .inside .book-layout, .inside .practice-reading { grid-template-columns: .72fr 1.28fr; gap: 2.4rem; }
+  .inside .inside-split, .inside .practice-spread, .inside .portrait-spread, .inside .enroll-spread { gap: 2.5rem; }
+  .inside .essay-notes { gap: 1.55rem; }
+}
+@media (max-width: 44rem) {
+  .inside .page-intro h1 { max-width: 13ch; font-size: clamp(3.05rem, 10.1vw, 4.15rem); }
+  .inside .inside-split, .inside .practice-spread, .inside .portrait-spread, .inside .enroll-spread {
+    grid-template-columns: 1fr;
+    gap: 1.55rem;
+    padding-block: 2.55rem;
+  }
+  .inside .inside-intro-text > p { max-width: 46ch; margin-block: 1.1rem 1.25rem; }
+  .inside .book-print, .inside .practice-print, .inside .portrait-print { justify-self: center; }
+  .inside .book-print { width: min(76%, 16rem); aspect-ratio: 1.12 / 1; }
+  .inside .practice-print { width: min(70%, 15rem); aspect-ratio: 1.12 / 1; }
+  .inside .portrait-spread .inside-intro-text { grid-row: 1; }
+  .inside .portrait-print { width: min(70%, 14.7rem); aspect-ratio: 4 / 4.6; }
+  .inside .portrait-print img { object-position: center 27%; }
+  .inside .book-layout, .inside .practice-reading, .inside .essay-heading, .inside .essay-notes, .inside .enroll-format, .inside .answers-spread { grid-template-columns: 1fr; }
+  .inside .book-layout, .inside .practice-reading { gap: 2.7rem; }
+  .inside .book-index, .inside .practice-topic-picker { position: static; }
+  .inside .practice-topic-picker h2 { max-width: none; }
+  .inside .practice-links { flex-direction: row; flex-wrap: wrap; }
+  .inside .practice-topic-picker { display: none; }
+  .inside .practice-plate { width: min(72%, 16rem); }
+  .inside .practice-topic + .practice-topic { margin-top: 2rem; padding-top: 2rem; }
+  .inside .book-chapter-still { grid-template-columns: 1fr; }
+  .inside .mask-still { width: min(60%, 12rem); aspect-ratio: 4 / 4.5; }
+  .inside .essay-heading, .inside .enroll-format, .inside .answers-spread { gap: 1.65rem; }
+  .inside .essay-quote { text-align: left; }
+  .inside .essay-notes { gap: 1.6rem; }
+  .inside .essay-notes p { margin-top: .5rem; }
+  .inside .cabinet-spread { grid-template-columns: 1fr; gap: 1.5rem; }
+  .inside .cabinet-print { width: min(60%, 13rem); }
+  .inside .inside-price { max-width: 19rem; padding-block: 2rem; }
+  .inside .inside-next { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 23rem) {
+  .inside .page-intro h1 { font-size: 2.85rem; }
+  .inside .format-list li { gap: .75rem; }
+}
