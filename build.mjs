@@ -61,10 +61,6 @@ for (const page of pages) {
     const captions = await readFile(path.join(root, 'docs', file));
     content = content.replace(attribute, `src="data:text/vtt;base64,${captions.toString('base64')}"`);
   }
-  // Embed the small silhouette so the original portrait is also masked in an offline ZIP.
-  const portraitStyle = page.id === 'index'
-    ? `<style>.portrait-window{--portrait-mask:url("data:image/svg+xml;base64,${(await readFile(path.join(root,'docs/assets/elena-silhouette.svg'))).toString('base64')}")}</style>`
-    : '';
   const html = `<!doctype html>
 <html lang="ru"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,7 +69,7 @@ for (const page of pages) {
   <link rel="icon" href="${brandMark}" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${commonStyle}">${page.layout ? `<link rel="stylesheet" href="${insideStyle}"><link rel="stylesheet" href="${await assetUrl(page.layout)}">` : ''}
-  ${portraitStyle}<script src="${script}" defer></script>
+  <script src="${script}" defer></script>
 </head><body class="route-${page.id}" id="top">${header(page.id)}
 <main id="main">${content}</main>${footer(page.id)}
 </body></html>\n`;
