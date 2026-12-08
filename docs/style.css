@@ -116,11 +116,10 @@ img { display: block; max-width: 100%; }
 .home-enroll h2 { font-size: clamp(2.45rem,4.2vw,4.3rem); }
 .home-enroll p { margin-top: 10px; color: var(--muted); }
 .course-audience { padding-block: clamp(45px,5.6vw,86px); }
-.course-audience h2 { max-width: 20ch; font-size: clamp(2.15rem,3.8vw,3.6rem); }
+.course-audience h2 { font-size: clamp(2.15rem,3.8vw,3.6rem); }
 .course-audience h2 em { color: var(--accent); }
-.audience-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px,6vw,88px); }
-.audience-group { display: flex; flex-direction: column; align-items: start; gap: 1.4rem; }
-.audience-notes ul { flex: 1; margin: 0; padding-inline-start: 1.1em; }
+.audience-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px,6vw,88px); margin-block: clamp(22px,2.4vw,36px); }
+.audience-notes ul { margin: 0; padding-inline-start: 1.1em; }
 .audience-notes li { padding-inline-start: .25em; font-size: clamp(1.05rem,1.35vw,1.22rem); line-height: 1.5; }
 .audience-notes li + li { margin-top: .85em; }
 .audience-notes li::marker { color: var(--accent); }
@@ -129,8 +128,6 @@ img { display: block; max-width: 100%; }
 .home-outcomes { background: #f2eee6; }
 .outcomes-layout,.course-system,.course-reviews { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); align-items: start; gap: 8%; padding-block: clamp(44px,5vw,76px); }
 .course-system { border-top: 1px solid #ddd6ca; align-items: center; }
-.course-system h2 { margin-bottom: 1.2rem; }
-.course-system img { width: min(100%, 20rem); height: auto; justify-self: center; }
 .course-system p,.outcomes-copy p { max-width: 58ch; font-size: clamp(1.05rem,1.4vw,1.2rem); line-height: 1.55; }
 .outcomes-copy p + p { margin-top: .9em; }
 .course-reviews { align-items: center; }
@@ -198,8 +195,7 @@ img { display: block; max-width: 100%; }
   .author-spread { padding-block: 36px; }
   .author-still { justify-self: start; width: 9.5rem; }
   .home-enroll { align-items: start; flex-direction: column; padding-block: 44px; }
-  .audience-notes { grid-template-columns: minmax(0,1fr); gap: 2rem; }
-  .audience-group + .audience-group { padding-top: 1.75rem; border-top: 1px solid #ddd6ca; }
+  .audience-notes { grid-template-columns: minmax(0,1fr); gap: .9rem; }
   .outcomes-layout,.course-system,.course-reviews,.home-enroll { grid-template-columns: minmax(0,1fr); gap: 22px; }
   .foot-inner { align-items: start; flex-direction: column; gap: 17px; padding-block: 25px; }
   .foot-nav { gap: 8px 17px; }
