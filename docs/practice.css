@@ -1,4 +1,4 @@
-.practice-opening { background: #f1e8e8; }
+.practice-opening { background: #f0ece5; }
 .practice-opening-inner,
 .case-spread,
 .practice-materials,
@@ -40,7 +40,7 @@
   font-size: .99rem;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: #bba1ac;
+  text-decoration-color: #a58a56;
   text-underline-offset: .27em;
 }
 .practice-guide nav a:hover { text-decoration-color: currentColor; }
@@ -84,6 +84,7 @@
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.lesson-film figcaption small { display: block; color: var(--muted); margin-bottom: .15em; }
 .case-preface h2, .materials-copy h2, .practice-bonus h2 {
   max-width: 16ch;
   font-size: clamp(2.35rem, 3.8vw, 4rem);
@@ -94,7 +95,7 @@
 }
 .case-preface p { max-width: 43ch; margin-top: .8rem; }
 .practice-page .link-inline { display: inline-block; margin-top: .85rem; }
-.case-examples > div { padding-block: 1.15rem; border-top: 1px solid #dfcfd5; }
+.case-examples > div { padding-block: 1.15rem; border-top: 1px solid #dbd2c2; }
 .case-examples > div:first-child { padding-top: 0; border-top: 0; }
 .case-examples > div:last-child { padding-bottom: 0; }
 .case-examples dt {
@@ -103,7 +104,7 @@
 }
 .case-examples dd { max-width: 58ch; margin-top: .42rem; }
 .case-examples div:target dt { color: var(--accent); }
-.practice-zones { background: #f4edee; }
+.practice-zones { background: #f4f1ea; }
 
 .practice-materials, .practice-bonus {
   align-items: center;
@@ -124,7 +125,7 @@
   color: var(--accent);
   font: italic 500 1.5rem/1.1 var(--serif);
 }
-.practice-enrollment { background: #eedfe4; }
+.practice-enrollment { background: #ede2ca; }
 .practice-enrollment-inner {
   display: flex;
   align-items: center;

@@ -7,7 +7,7 @@ const pages = [
   { id: 'index', title: 'Мастерство комбинированной чистки лица', nav: 'О курсе', description: 'На моём курсе по комбинированной чистке лица я показываю все восемь этапов на семи реальных моделях.' },
   { id: 'program', title: 'Программа курса', nav: 'Программа', description: 'Я собрала шесть учебных блоков о комбинированной чистке и отдельный урок о жёлтом пилинге.', layout: 'program.css' },
   { id: 'practice', title: 'Практика на моделях', nav: 'Практика', description: 'На семи моделях я показываю восемь этапов чистки крупным планом. Сравните мою работу с разными состояниями кожи, мужскую чистку и чистку спины.', layout: 'practice.css' },
-  { id: 'author', title: 'Обо мне', nav: 'Обо мне', description: 'Я Елена, косметолог и автор ART CLEAN EXPERT. Рассказываю, как отзывы клиенток помогли мне пересмотреть выбор пилингов и чему я теперь учу на курсе.', layout: 'author-enroll.css' },
+  { id: 'author', title: 'Обо мне', nav: 'Обо мне', description: 'lena_kosmoc. Я практикующий косметолог, стаж моей работы составляет 13 лет. Все протоколы я использую в своей работе.', layout: 'author-enroll.css' },
   { id: 'enroll', title: 'Формат обучения и запись', nav: 'Запись', description: 'Рассказываю, как проходит мой курс ART CLEAN EXPERT, что входит в стоимость и как записаться через директ.', layout: 'author-enroll.css' },
 ];
 
@@ -58,7 +58,7 @@ for (const page of pages) {
   const html = `<!doctype html>
 <html lang="ru"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf8f6"><meta name="description" content="${page.description}">
+  <meta name="theme-color" content="#fcfaf6"><meta name="description" content="${page.description}">
   <title>${page.id === 'index' ? siteName + ' — ' + page.title : page.title + ' — ' + siteName}</title>
   <link rel="icon" href="${brandMark}" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
