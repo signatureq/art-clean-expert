@@ -1,118 +1,171 @@
 <!doctype html>
-<html lang="ru"><head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151618"><meta name="description" content="На моём курсе по комбинированной чистке лица я показываю все восемь этапов на 7 реальных моделях.">
-  <title>Art Clean Expert — Мастерство комбинированной чистки лица</title>
-  <link rel="icon" href="assets/ac-monogram.svg?v=a554717190" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=46f9d6ae82">
-  <style>.portrait-window{--portrait-mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2ODAiIGhlaWdodD0iODM3IiB2aWV3Qm94PSIwIDAgNjgwIDgzNyI+CiAgPGRlZnM+CiAgICA8ZmlsdGVyIGlkPSJzb2Z0IiB4PSItNCUiIHk9Ii0zJSIgd2lkdGg9IjEwOCUiIGhlaWdodD0iMTA2JSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iLjc2Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPGcgZmlsbD0iI2ZmZiIgZmlsdGVyPSJ1cmwoI3NvZnQpIj4KICAgIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iCiAgICAgIE0gMjc3LjYsOTkuMQogICAgICBDIDI4NCw5Ni4xIDI4OS4yLDk3LjkgMjk0LjIsOTguOAogICAgICBDIDMxMS45LDEwMS43IDMyMywxMTEuMSAzMzMuMSwxMjMuNQogICAgICBDIDM0My4yLDEzNyAzNDguNCwxNTQuMSAzNTIuNCwxNzEuMwogICAgICBDIDM1OC40LDE5MS41IDM2Mi44LDIxMS43IDM2Ni43LDIzMC41CiAgICAgIEMgMzcwLjcsMjQzLjUgMzcxLjgsMjUzLjQgMzc4LjIsMjYwLjUKICAgICAgQyAzODQuNCwyNjcuMyAzOTIuNSwyNjkuMSA0MDAuNywyNzMuMwogICAgICBDIDQwOSwyNzUuNiA0MTMuOSwyODQuMyA0MTguNiwyOTIuNAogICAgICBDIDQyMy44LDMwMC42IDQyOS44LDMxMS44IDQzNy45LDMyMC44CiAgICAgIEMgNDUxLjIsMzM5LjcgNDc0LjksMzU4LjQgNDg4LjgsMzc3LjgKICAgICAgQyA0OTMuMywzODMuMiA0OTUuOSwzOTIgNTAwLDM5Ni42CiAgICAgIEMgNTAxLjksMzk5LjQgNDk4LjcsNDAwLjkgNDk5LjgsNDAzLjQKICAgICAgQyA1MDQsNDA4LjggNTA1LjMsNDE4LjEgNTAxLjQsNDI0LjkKICAgICAgQyA0OTkuNyw0MzEuOCA0OTMuMiw0MzguOCA0ODkuNCw0NDYKICAgICAgQyA0ODEuOCw0NTkgNDc0LjcsNDcxLjggNDY5LjksNDg0LjMKICAgICAgTCA0NjYuNCw0OTEuOQogICAgICBDIDQ2NS42LDQ5NCA0NjEuNSw0OTEuOCA0NTguNiw0OTAuNwogICAgICBDIDQ0OS40LDQ4Ny4yIDQ0NC45LDQ4My40IDQzNy41LDQ3OAogICAgICBDIDQzMy44LDQ4MS4xIDQyOC45LDQ4My40IDQyNC40LDQ4NS4zCiAgICAgIEMgNDMyLjMsNDk0LjkgNDQwLjIsNTA4LjEgNDQ2LjEsNTE4LjgKICAgICAgQyA0NTUuOSw1MzUuOCA0NjYuNSw1NTUuNyA0NzcuMSw1NzgKICAgICAgQyA0NzMuMiw1ODEuOCA0NjguMyw1ODIuNyA0NjcuOCw1ODYKICAgICAgTCA0NTYuNCw1OTQuNwogICAgICBDIDQ1MSw1OTYuMyA0NDguMyw1OTAuMiA0NDIuNCw1OTEuMgogICAgICBDIDQ0MC45LDYwMi42IDQ0Mi4xLDYxNy42IDQ0MC4zLDYyOS40CiAgICAgIEMgNDQwLjQsNjM2LjEgNDM1LjEsNjQzLjYgNDMxLjQsNjQ5LjEKICAgICAgQyA0MjguOCw2NTUuMiA0MjUuNSw2NjUuMyA0MjMuMyw2NzAuMgogICAgICBDIDQxNy45LDY4Ni41IDQxMS44LDcwNC4yIDQwNy40LDcxOC43CiAgICAgIEMgNDAzLDczMy4zIDM5OC4yLDc0OC42IDM5Niw3NjUuMwogICAgICBDIDM5Myw3ODIuMSAzODksNzk0LjMgMzg0LjEsODAyLjEKICAgICAgTCAzODAuOCw4MTEuMQogICAgICBDIDM4MS45LDgxNS40IDM4Ny45LDgxNy42IDM4OS41LDgyMgogICAgICBMIDM5MSw4MzggMjI2LjQsODM4CiAgICAgIEMgMjIyLjYsODI5LjEgMjE5LDgxOC45IDIxNi41LDgwNS40CiAgICAgIEMgMjA3LjgsNzg3LjcgMTk4LjIsNzczLjIgMTkyLjQsNzU5LjMKICAgICAgQyAxODQuNyw3NDQuOCAxNzQuNSw3MjkuNSAxNjcsNzE0LjcKICAgICAgQyAxNjMuMSw3MDYuMyAxNTUuMyw3MDAuMyAxNTQuNCw2OTEuNAogICAgICBDIDE1Mi45LDY4Mi41IDE1OCw2NzMuNCAxNjMuNyw2NjUuNgogICAgICBDIDE3MC40LDY1NS40IDE3OC4xLDY0MC40IDE4NS43LDYyNy45CiAgICAgIEMgMTg0LjYsNjI3LjUgMTg0LjEsNjMwLjIgMTgyLjMsNjI4LjIKICAgICAgTCAxNzkuNCw2MjIuOCAxNzcuMyw2MjMuMiAxNzQuMSw2MTcuNQogICAgICBDIDE3Mi4xLDYxNiAxNjksNjA4LjEgMTY3LjUsNjAzLjMKICAgICAgQyAxNjQuNCw1OTUuMiAxNjIuOCw1ODguMiAxNjIuNiw1ODAuMwogICAgICBDIDE2Mi42LDU3MS45IDE2NS43LDU2My42IDE2Niw1NTUuOAogICAgICBDIDE2Ny4zLDU0Ni41IDE2My42LDU0MS43IDE2MS43LDUzNS4yCiAgICAgIEMgMTYwLjEsNTI5LjYgMTYwLjQsNTIzLjkgMTU4LjMsNTE4LjIKICAgICAgQyAxNTcuNSw1MTMuOCAxNTcuNyw1MDkuMyAxNTYuNiw1MDQuNAogICAgICBDIDE1My4zLDQ5OS4zIDE1Myw0OTEuNiAxNTMuMSw0ODMKICAgICAgQyAxNTIuOCw0NzEuOCAxNTEuNyw0NjMuNiAxNTEuNiw0NTUuMgogICAgICBDIDE1MC42LDQ0OS4xIDE1MS40LDQ0NC45IDE1NS40LDQ0MAogICAgICBDIDE1My42LDQzNi43IDE1MC4yLDQzNi43IDE0Ny4zLDQzNC40CiAgICAgIEMgMTQ4LjIsNDMxLjUgMTUzLjIsNDMxLjkgMTU2LjksNDMwLjcKICAgICAgQyAxNTguNyw0MjYgMTU3LjUsNDE4LjggMTYwLjYsNDEyLjUKICAgICAgQyAxNTguMiw0MDcuNCAxNTguNiw0MDAuMSAxNTkuNiwzOTQuNwogICAgICBDIDE2MS4xLDM4MC40IDE2NC4xLDM2Ny4xIDE2OC4yLDM1Mi40CiAgICAgIEMgMTcxLjIsMzQ0LjYgMTcyLjksMzMyLjkgMTc0LDMyMQogICAgICBDIDE3NC4yLDMxMS41IDE3OS4xLDMwMS4zIDE4My41LDI5NS44CiAgICAgIEMgMTg4LjUsMjg1LjIgMjAwLjYsMjgwLjUgMjA3LjMsMjcxLjUKICAgICAgQyAyMTYuOSwyNjEuNyAyMjEuMSwyNDYuMyAyMjQuMiwyMzIKICAgICAgQyAyMjcuMSwyMjMuMSAyMjMuMSwyMTIuNCAyMjIuOCwyMDEuNwogICAgICBDIDIyMSwxODguNCAyMjAuNiwxNzMuNyAyMjMuNiwxNjEuMQogICAgICBDIDIyNi44LDE0My45IDIzMy42LDEzMS44IDI0MS41LDEyMC45CiAgICAgIEMgMjQ1LjksMTE0LjggMjUxLjEsMTA3LjEgMjU3LjcsMTAyLjgKICAgICAgQyAyNjQsOTguNiAyNzAuMiwxMDAuNCAyNzcuNiw5OS4xIFoKCiAgICAgIE0gMzk0LjEsMzkyCiAgICAgIEMgMzk5LjIsMzk4LjIgNDA5LjEsNDAzIDQxNy4zLDQwNi41CiAgICAgIEMgNDI0LjgsNDA5LjggNDMwLjQsNDEwIDQzNSw0MTEuMwogICAgICBDIDQzNS42LDQxOC4xIDQzMy42LDQyMi4xIDQzMC40LDQyNS43CiAgICAgIEMgNDIyLjksNDM0LjYgNDA2LjUsNDQ2LjkgMzkxLjksNDUzLjEKICAgICAgQyAzODMuMyw0NDkuNCAzNzcuMSw0NDMuMiAzNzMuOCw0MzQuMQogICAgICBDIDM4MS45LDQyMy4zIDM4OSw0MDYuOCAzOTQuMSwzOTIgWgoKICAgICAgTSAyMDUuNSw0NjcKICAgICAgQyAyMTQuNyw0NjcuMyAyMjUsNDY4LjQgMjM2LjgsNDcwLjYKICAgICAgTCAyMzMuMyw0ODEuMQogICAgICBDIDIyOC41LDQ5Mi43IDIyMy4xLDUwNy45IDIxNy4xLDUyMC4xCiAgICAgIEMgMjEyLjksNTI5LjQgMjEzLDUzOS4yIDIxMy4xLDU0Ny45CiAgICAgIEMgMjA5LjMsNTQxLjcgMjAxLjIsNTM2LjUgMTk5LjQsNTMwLjQKICAgICAgQyAxOTcuNSw1MjIuNCAxOTguMyw1MTIuNCAxOTcuNiw1MDYuMgogICAgICBDIDIwMS44LDQ5Ni4yIDIwNS42LDQ3OSAyMDUuNSw0NjcgWgoKICAgICAgTSAyMDEsNTczLjcKICAgICAgQyAyMDIuMyw1NzIuMiAyMDQuNCw1NzEuNyAyMDUuNCw1NzEuOAogICAgICBDIDIwNS4zLDU3NS44IDIwNi41LDU3OS4zIDIwNy42LDU4MC43CiAgICAgIEwgMjAxLjEsNTg2LjgKICAgICAgQyAyMDEuMSw1ODIuNyAxOTksNTc5LjEgMjAxLDU3My43IFoKCiAgICAgIE0gMzA1LjksNjgwLjgKICAgICAgQyAyOTQsNjg1LjMgMjgzLjEsNjkxLjUgMjc0LjgsNjk0LjYKICAgICAgTCAyNzEuNCw2OTEuOSAyNjUuOSw2OTUuMSAyNjIuMyw2OTkuMyAyNTcsNzAyCiAgICAgIEMgMjY1LDcxNS4yIDI3My44LDczMC42IDI3OC45LDc0Ny4xCiAgICAgIEMgMjg0LjEsNzY2LjkgMjg5LjgsNzg4LjggMjk0LjksODAwCiAgICAgIEMgMjk0LjksNzgwLjIgMjk3LDc2MyAyOTkuOCw3NDkuOAogICAgICBDIDMwMS40LDcyNi4xIDMwMy43LDcwMC40IDMwNS45LDY4MC44IFoKICAgICIvPgogIDwvZz4KPC9zdmc+Cg==")}</style><script src="main.js?v=2afbe7ec45" defer></script>
-</head><body class="route-index" id="top"><a class="skip" href="#main">К содержанию</a>
-  <header class="mast"><div class="container mast-inner">
-    <a class="brand" href="index.html" aria-label="Art Clean Expert, главная"><img src="assets/ac-monogram.svg?v=a554717190" width="40" height="40" alt=""><span class="brand-name" lang="en">Art Clean <span>Expert</span></span></a>
-    <nav class="large-menu" aria-label="Главное меню"><a href="index.html" aria-current="page">О курсе</a>
-<a href="program.html">Программа</a>
-<a href="practice.html">Практика</a>
-<a href="author.html">Обо мне</a></nav>
-    <a class="head-cta" href="enroll.html">Записаться</a>
-    <details class="small-menu">
-      <summary aria-label="Открыть меню"><span class="menu-icon" aria-hidden="true"></span></summary>
-      <nav aria-label="Мобильное меню"><a href="index.html" aria-current="page">О курсе</a>
-<a href="program.html">Программа</a>
-<a href="practice.html">Практика</a>
-<a href="author.html">Обо мне</a>
-<a href="enroll.html">Запись</a></nav>
-    </details>
-  </div></header>
-<main id="main"><section class="cover-story night" id="course" aria-labelledby="cover-title">
-  <div class="container cover-spread">
-    <div class="cover-intro">
-      <p class="eyebrow"><i aria-hidden="true"></i> Онлайн-курс для косметологов</p>
-      <h1 class="cover-title" id="cover-title"><span>Чистка лица</span><em>крупным планом</em></h1>
-      <p class="cover-lead">Я Елена Климова. Показываю, как выбираю протокол под кожу клиента и провожу комбинированную чистку от осмотра до маски.</p>
-      <div class="cover-actions"><a class="btn" href="enroll.html">Записаться за 6 999 ₽ <span aria-hidden="true">↗</span></a><a class="link-inline" href="#program">К программе ↓</a></div>
-    </div>
-    <div class="hero-stage">
-      <div class="studio-orbit" aria-hidden="true"><i></i><i></i></div>
-      <figure class="portrait-window"><img src="assets/elena-hero-1200.webp" srcset="assets/elena-hero-680.webp 680w, assets/elena-hero-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 52vw" width="1200" height="1477" alt="Мой портрет в белом костюме" fetchpriority="high"></figure>
-      <a class="film-trigger" href="practice.html#scrubber-video" data-open-film><span class="play-icon" aria-hidden="true"></span><span>Фрагмент урока<small>Смотреть · 0:11</small></span></a>
-    </div>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171917">
+  <title>ART CLEAN EXPERT — курс комбинированной чистки лица | lena_kosmoc</title>
+  <meta name="description" content="Мой курс по комбинированной чистке лица: 6 блоков, практика на 7 реальных моделях, 8 этапов чистки. Подробные видео и доступ навсегда.">
+  <link rel="canonical" href="https://signatureq.github.io/art-clean-expert/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="lena_kosmoc">
+  <meta property="og:title" content="ART CLEAN EXPERT — мастерство комбинированной чистки лица">
+  <meta property="og:description" content="Мой авторский онлайн-курс: 6 блоков, 7 реальных моделей, 8 этапов чистки. Подробные видео и доступ навсегда.">
+  <meta property="og:url" content="https://signatureq.github.io/art-clean-expert/">
+  <meta property="og:image" content="https://signatureq.github.io/art-clean-expert/assets/hero.jpg">
+  <meta property="og:image:alt" content="Я — Елена, автор курса ART CLEAN EXPERT">
+  <link rel="preload" href="assets/fonts/manrope-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=bebda449a3">
+  <script src="app.js?v=4377f42d3b" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M12 5l7 7-7 7"/></symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+  </defs></svg>
+
+  <div class="page-shell">
+    <header class="site-header" id="top">
+      <a class="brand" href="#hero" aria-label="lena_kosmoc — на главную">lena_kosmoc<span class="brand-dot">.</span></a>
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#practice">О курсе</a><a href="#program">Программа</a><a href="#author">Обо мне</a><a href="#reviews">Отзывы</a>
+      </nav>
+      <a class="button button-coral header-cta" href="#purchase">Начать обучение <svg class="icon"><use href="#arrow-up"/></svg></a>
+      <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </header>
+
+    <main id="main">
+      <section class="hero dark-panel" id="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="tiny-dot"></span> Авторский онлайн-курс</p>
+          <h1 id="hero-title">ART CLEAN<br>EXPERT<span class="coral">.</span></h1>
+          <p class="hero-subtitle">Мастерство комбинированной<br class="desktop-break"> чистки лица</p>
+          <p class="hero-description">7 реальных моделей. 8 этапов.<br class="mobile-break"> Всё подробно и крупным планом.</p>
+          <a class="button button-coral hero-cta" href="#purchase"><span>Пройти курс · 6 999 ₽</span><svg class="icon"><use href="#arrow-up"/></svg></a>
+          <p class="hero-note">Видеоуроки <span>·</span> Доступ навсегда</p>
+        </div>
+        <div class="hero-photo"><img src="assets/hero.jpg" alt="Я Елена, автор курса ART CLEAN EXPERT" width="2592" height="3888" fetchpriority="high"><div class="hero-photo-caption"><span>Елена Климова</span><span>lena_kosmoc</span></div></div>
+        <a class="hero-scroll" href="#for-you" aria-label="Узнать больше о курсе"><svg class="icon"><use href="#arrow"/></svg></a>
+      </section>
+
+      <section class="audience section" id="for-you" aria-labelledby="audience-title">
+        <div class="section-heading reveal"><p class="eyebrow">01 / Для кого</p><h2 id="audience-title">Это обучение для вас<span class="coral">.</span></h2></div>
+        <div class="audience-grid">
+          <article class="audience-card reveal"><span class="card-index">01</span><h3>Начинающим<br> косметологам</h3><p>Чтобы разобраться, как работать с разными типами кожи.</p><svg class="icon"><use href="#arrow-up"/></svg></article>
+          <article class="audience-card reveal"><span class="card-index">02</span><h3>Практикующим<br> специалистам</h3><p>Если вы ищете новую методику чистки и хотите перейти на дерматологическую косметику.</p><svg class="icon"><use href="#arrow-up"/></svg></article>
+          <article class="audience-card reveal"><span class="card-index">03</span><h3>Тем, кто<br> расширяет прайс</h3><p>Мастерам перманентного макияжа и лазерной эпиляции, которые хотят освоить новую процедуру.</p><svg class="icon"><use href="#arrow-up"/></svg></article>
+        </div>
+        <details class="audience-more reveal">
+          <summary><span>И если в практике остаются вопросы</span><span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary>
+          <div class="audience-questions">
+            <article><h3>Результат не такой, как ожидали?</h3><p>Разберём, что можно изменить в работе с чистками.</p></article>
+            <article><h3>Опасаетесь кислот?</h3><p>Покажу, как подходить к выбору пилинга под тип кожи и задачу.</p></article>
+            <article><h3>Не берётесь за милиумы?</h3><p>Объясню, чем они отличаются от комедонов и на что обращать внимание.</p></article>
+            <article><h3>Мужская чистка или спина — новый опыт?</h3><p>Разберём особенности этих процедур в отдельном блоке.</p></article>
+          </div>
+        </details>
+      </section>
+
+      <section class="lesson section" id="lesson-preview" aria-labelledby="lesson-title">
+        <div class="lesson-media reveal">
+          <div class="video-wrap"><video id="course-video" controls playsinline preload="metadata" poster="assets/lesson-mens.jpg" aria-label="Фрагмент урока: работа с мужской кожей"><source src="assets/mens-skin.mp4" type="video/mp4"><track kind="captions" src="assets/mens-skin.vtt" srclang="ru" label="Русские субтитры">Ваш браузер не поддерживает видео. <a href="assets/mens-skin.mp4">Откройте фрагмент урока</a>.</video></div>
+          <div class="lesson-media-aside"><span class="eyebrow">Изнутри курса</span><p>Видно каждое<br>движение.</p><span class="lesson-stroke" aria-hidden="true"><svg class="icon"><use href="#arrow-up"/></svg></span><p class="lesson-small">Объясняю логику.<br>Показываю руками.</p></div>
+          <span class="video-caption" id="video-caption">Пример видео на курсе · мужская кожа</span>
+        </div>
+        <div class="lesson-copy reveal">
+          <p class="eyebrow">02 / Загляните в курс</p><h2 id="lesson-title">Посмотрите,<br>как я обучаю<span class="coral">.</span></h2>
+          <p class="lead">Я объясняю действия и показываю работу на реальной модели. Так, чтобы вы могли разобрать всё в деталях.</p>
+          <div class="clip-picker" aria-label="Выбрать фрагмент урока">
+            <button class="clip-option active" data-clip="mens" aria-pressed="true"><span class="clip-number">01</span><span>Мужская кожа</span><svg class="icon"><use href="#play"/></svg></button>
+            <button class="clip-option" data-clip="ultrasound" aria-pressed="false"><span class="clip-number">02</span><span>Ультразвук</span><svg class="icon"><use href="#play"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="practice section" id="practice" aria-labelledby="practice-title">
+        <div class="practice-big reveal"><span class="giant-number">7</span><h2 id="practice-title">реальных<br>моделей</h2></div>
+        <div class="practice-detail reveal"><span class="stage-pill">8 этапов чистки</span><p>Показываю каждый этап<br>подробно и крупным планом.</p><span class="muted">Разная кожа. Разные задачи.<br>Вся процедура — от начала до конца.</span></div>
+      </section>
+
+      <section class="program dark-panel" id="program" aria-labelledby="program-title">
+        <div class="program-heading reveal"><p class="eyebrow">03 / Программа</p><h2 id="program-title">От теории<br>к уверенной практике<span class="coral">.</span></h2><p>6 блоков, в которых я последовательно разбираю основы, средства и саму процедуру.</p></div>
+        <div class="program-list">
+          <details class="program-item reveal"><summary><span class="module-index">01</span><span>Учимся «читать» кожу</span><span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><div class="module-content"><p>Жирная, сухая, комбинированная, нормальная и отдельно — обезвоженная. Покажу, как отличать их на глаз и на ощупь.</p><span class="module-tag">Типы кожи</span></div></details>
+          <details class="program-item reveal" open><summary><span class="module-index">02</span><span>Высыпания и милиумы</span><span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><div class="module-content"><p>Открытые и закрытые комедоны, папулы, пустулы. Объясню, как отличить чёрную точку от милиума и разобраться в видах воспалений.</p><span class="module-tag">Понимание кожи</span></div></details>
+          <details class="program-item reveal"><summary><span class="module-index">03</span><span>Кислоты и Mediderma</span><span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><div class="module-content"><p>Гликолевая, салициловая, миндальная и другие кислоты, их pH. На примерах Mediderma покажу, как выбирать и сочетать их под тип кожи и задачу.</p><span class="module-tag">Средства и pH</span></div></details>
+          <details class="program-item reveal"><summary><span class="module-index">04</span><span>Альгинатная маска</span><span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><div class="module-content"><p>Какой водой замешивать, как добиться нужной консистенции, нанести без тонких краёв и снять одним пластом.</p><span class="module-tag">От замешивания до снятия</span></div></details>
+          <details class="program-item reveal"><summary><span class="module-index">05</span><span>Мужская чистка и спина</span><span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><div class="module-content"><p>Разберу протокол для спины и особенности работы с мужской кожей, бородой и щетиной — от очищения до снятия маски.</p><span class="module-tag">Особенности процедуры</span></div></details>
+          <details class="program-item reveal"><summary><span class="module-index">06</span><span>Практика на 7 моделях</span><span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><div class="module-content"><p>Все 8 этапов авторской комбинированной чистки показаны подробно и крупным планом. Смотрим, разбираем и возвращаемся к нужному действию.</p><span class="module-tag">Подробные видео</span></div></details>
+        </div>
+      </section>
+
+      <aside class="bonus reveal" aria-labelledby="bonus-title">
+        <div class="bonus-copy"><p class="eyebrow">Отдельный урок</p><h2 id="bonus-title"><span>Бонус к курсу</span><br>Жёлтый ретиноевый пилинг</h2><p>Показываю, как работать с жёлтым пилингом спокойно и уверенно.</p></div>
+        <a class="bonus-arrow" href="#purchase" aria-label="Перейти к покупке курса"><svg class="icon"><use href="#arrow-up"/></svg></a>
+        <div class="bonus-art" aria-hidden="true"><span class="glass-loop loop-one"></span><span class="glass-loop loop-two"></span><span class="glass-loop loop-three"></span></div>
+      </aside>
+
+      <section class="skills section" id="skills" aria-labelledby="skills-title">
+        <div class="section-heading reveal"><p class="eyebrow">04 / Что вы освоите</p><h2 id="skills-title">Что останется с вами<br>после курса<span class="coral">.</span></h2></div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><span class="skill-symbol" aria-hidden="true">01</span><h3>Понимание<br> кожи</h3><ul><li>Различать типы кожи и учитывать их при выборе протокола.</li><li>Отличать комедоны и милиумы, разбираться в воспалениях.</li></ul></article>
+          <article class="skill-card reveal"><span class="skill-symbol" aria-hidden="true">02</span><h3>Выбор кислот<br> и средств</h3><ul><li>Подбирать и сочетать кислоты по типу кожи и задаче.</li><li>Замешивать, наносить и снимать альгинатную маску.</li></ul></article>
+          <article class="skill-card reveal"><span class="skill-symbol" aria-hidden="true">03</span><h3>Последовательность<br> действий</h3><ul><li>Разбираться в мужской чистке и чистке спины.</li><li>Следовать логике комбинированной чистки, понимая каждый этап.</li></ul></article>
+        </div>
+      </section>
+
+      <section class="author dark-panel" id="author" aria-labelledby="author-title">
+        <div class="author-photo reveal"><img src="assets/author.jpg" alt="Я Елена Климова, практикующий косметолог и автор курса" width="2592" height="3888" loading="lazy"><span class="author-name">Елена Климова</span></div>
+        <div class="author-copy reveal"><p class="eyebrow">05 / Обо мне</p><h2 id="author-title">Я — lena_kosmoc<span class="coral">.</span></h2><div class="author-metric"><strong>13</strong><span>лет практики<br>в косметологии</span></div><p class="lead">Все протоколы из курса я использую в своей работе.</p><p>Вижу результаты, получаю отзывы и рекомендации от клиентов. В этом курсе я делюсь своим подходом: объясняю теорию и подробно показываю практику на моделях.</p><a class="button button-milk" href="#reviews">Отзывы о моей работе <svg class="icon"><use href="#arrow"/></svg></a></div>
+      </section>
+
+      <section class="reviews section" id="reviews" aria-labelledby="reviews-title">
+        <div class="section-heading reveal"><p class="eyebrow">06 / Мне доверяют</p><h2 id="reviews-title">Отзывы клиентов<br>о моей работе<span class="coral">.</span></h2><p>Эти сообщения мне прислали после косметологических процедур.</p></div>
+        <div class="reviews-grid">
+          <figure class="review-card reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Очень нам с Аней всё понравилось! Следующий раз только к Вам</blockquote><figcaption>Сообщение клиентки</figcaption></figure>
+          <figure class="review-card reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Спасибо тебе большое за красоту</blockquote><figcaption>Сообщение клиентки</figcaption></figure>
+          <figure class="review-card reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Результатом я уже очень довольна</blockquote><figcaption>Сообщение клиентки</figcaption></figure>
+        </div>
+        <button class="text-link reviews-open" data-open-dialog="reviews-dialog">Посмотреть оригиналы <svg class="icon"><use href="#arrow"/></svg></button>
+      </section>
+
+      <section class="format dark-panel" id="format" aria-labelledby="format-title">
+        <div class="format-copy reveal"><p class="eyebrow">07 / Формат обучения</p><h2 id="format-title">Учитесь<br>в своём ритме<span class="coral">.</span></h2><ol class="format-steps"><li><span>Короткая теория</span><p>Типы кожи, воспаления, кислоты и выбор протокола.</p></li><li><span>Подробная практика</span><p>От отдельных действий до всей последовательности чистки.</p></li><li><span>Доступ навсегда</span><p>Возвращайтесь к нужной теме и пересматривайте уроки.</p></li></ol></div>
+        <div class="format-card reveal"><div class="vk-logo" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.9 18c-6.2 0-9.7-4.3-9.9-11.4h3.1c.2 5.2 2.4 7.4 4.1 7.8V6.6h2.9v4.5c1.7-.2 3.5-2.2 4.1-4.5H20c-.4 2.8-2.4 4.9-3.8 5.7 1.4.7 3.7 2.5 4.5 5.7h-3.2c-.6-2.1-2.2-3.8-4.4-4v4Z"/></svg></div><p class="format-card-title">Всё обучение —<br>в одном месте.</p><p>Закрытое сообщество<br>ВКонтакте</p><div class="format-card-bottom"><span>Теория + практика</span><span class="infinity" aria-label="Бессрочный доступ">∞</span></div><div class="format-card-orbit" aria-hidden="true"></div></div>
+      </section>
+
+      <section class="purchase dark-panel" id="purchase" aria-labelledby="purchase-title">
+        <div class="purchase-copy reveal"><p class="eyebrow">08 / Присоединяйтесь</p><h2 id="purchase-title">ART CLEAN<br>EXPERT<span class="coral">.</span></h2><p>Мастерство комбинированной<br>чистки лица</p></div>
+        <div class="purchase-offer reveal"><p class="price">6 999 <span>₽</span></p><p class="purchase-line">6 блоков · Практика · Бонус</p><ul class="purchase-includes"><li><svg class="icon"><use href="#check"/></svg>7 реальных моделей и 8 этапов чистки</li><li><svg class="icon"><use href="#check"/></svg>Доступ к материалам навсегда</li><li><svg class="icon"><use href="#check"/></svg>Отдельный урок по жёлтому пилингу</li></ul><button class="button button-coral purchase-button" data-open-dialog="enroll-dialog">Хочу на курс <svg class="icon"><use href="#arrow-up"/></svg></button><span class="purchase-note">Теория, подробная практика и моя система работы</span></div>
+      </section>
+
+      <section class="faq section" id="faq" aria-labelledby="faq-title">
+        <div class="faq-heading reveal"><p class="eyebrow">09 / Остались вопросы?</p><h2 id="faq-title">Всё, что важно<br>перед началом<span class="coral">.</span></h2></div>
+        <div class="faq-list">
+          <details class="faq-item reveal"><summary>Кому подойдёт курс?<span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><p>Я собрала программу для начинающих и практикующих косметологов, а также для мастеров перманентного макияжа и лазерной эпиляции, которые хотят расширить свой прайс. В начале разбираем типы кожи и основы выбора протокола.</p></details>
+          <details class="faq-item reveal"><summary>Как проходит обучение?<span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><p>В закрытом сообществе ВКонтакте. Внутри — короткие теоретические уроки и подробная практика на моделях. Вы смотрите материалы в своём ритме.</p></details>
+          <details class="faq-item reveal"><summary>На сколько даётся доступ?<span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><p>Доступ к материалам — навсегда. Вы сможете возвращаться к нужным урокам и пересматривать отдельные этапы.</p></details>
+          <details class="faq-item reveal"><summary>Будет ли практика на моделях?<span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><p>Да. Я показываю авторскую комбинированную чистку на 7 реальных моделях. Каждый из 8 этапов снят подробно и крупным планом.</p></details>
+          <details class="faq-item reveal"><summary>Есть ли мужская чистка и чистка спины?<span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><p>Да, им посвящён отдельный блок. Я разбираю чистку спины и особенности мужской кожи, включая работу с бородой и щетиной.</p></details>
+          <details class="faq-item reveal"><summary>Альгинатная маска и жёлтый пилинг — один урок?<span class="round-plus"><svg class="icon"><use href="#plus"/></svg></span></summary><p>Это отдельные темы. Альгинатной маске посвящён блок основной программы. Урок по жёлтому ретиноевому пилингу идёт отдельным бонусом к курсу.</p></details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer dark-panel"><div class="footer-brand"><a class="brand" href="#hero">lena_kosmoc<span class="coral">.</span></a><span>ART CLEAN EXPERT</span></div><nav aria-label="Навигация в подвале"><a href="#practice">О курсе</a><a href="#program">Программа</a><a href="#author">Обо мне</a></nav><a class="button button-coral" href="#purchase">Начать обучение <svg class="icon"><use href="#arrow-up"/></svg></a><a class="back-top" href="#top" aria-label="Наверх"><svg class="icon"><use href="#arrow"/></svg></a></footer>
   </div>
-  <dl class="cover-facts container">
-    <div><dt>Реальных моделей</dt><dd>7</dd></div>
-    <div><dt>Этапов чистки</dt><dd>8</dd></div>
-    <div><dt>Учебных блоков</dt><dd>6</dd></div>
-  </dl>
-</section>
-<dialog class="film-dialog" aria-labelledby="film-title">
-  <div class="film-heading"><h2 id="film-title">Ультразвуковая чистка</h2><button type="button" class="close-film" aria-label="Закрыть видео">×</button></div>
-  <video controls playsinline preload="none" poster="assets/video/scrubber.webp" width="720" height="1224" aria-labelledby="film-title"><source src="assets/video/scrubber.mp4" type="video/mp4"><track kind="captions" srclang="ru" label="Русские" src="data:text/vtt;base64,V0VCVlRUCgowMDowMDowMC44MDAgLS0+IDAwOjAwOjAzLjA1MArQktGB0ZEg0Y3RgtC+INC60LvQuNC10L3RgiDRgyDQvdCw0YEg0YfRg9Cy0YHRgtCy0YPQtdGCLgoKMDA6MDA6MDQuMjIwIC0tPiAwMDowMDowNi4zNjAK0J/RgNC+0YLQuNGA0LDQtdGC0LUg0Lgg0YfQuNGB0YLQuNGC0LUuCg=="></video>
-</dialog>
 
-<section class="container audience reading" id="audience" aria-labelledby="audience-title">
-  <header><h2 id="audience-title">Кому подойдёт<br><em>мой курс</em></h2></header>
-  <div class="audience-list">
-    <article><h3>Вы начинаете принимать клиентов</h3><p>Разберём, как отличить обезвоженность от сухости, распознать милиум и выбрать протокол для первой чистки.</p></article>
-    <article><h3>Вы уже делаете чистки</h3><p>Если результат не устраивает или вы опасаетесь кислот, покажу, как я подбираю пилинг и меняю ход процедуры под кожу клиента.</p></article>
-    <article><h3>Вы расширяете свою практику</h3><p>Курс подойдёт и мастерам перманентного макияжа или лазерной эпиляции. Отдельно покажу мужскую чистку, чистку спины и интимной зоны.</p></article>
-  </div>
-</section>
+  <dialog id="mobile-menu" class="mobile-menu" aria-labelledby="menu-title"><div class="menu-top"><span class="brand" id="menu-title">lena_kosmoc<span class="coral">.</span></span><button class="close-button" data-close-dialog aria-label="Закрыть меню"><svg class="icon"><use href="#close"/></svg></button></div><nav aria-label="Мобильная навигация"><a href="#practice"><span>01</span>О курсе<svg class="icon"><use href="#arrow-up"/></svg></a><a href="#program"><span>02</span>Программа<svg class="icon"><use href="#arrow-up"/></svg></a><a href="#author"><span>03</span>Обо мне<svg class="icon"><use href="#arrow-up"/></svg></a><a href="#reviews"><span>04</span>Отзывы<svg class="icon"><use href="#arrow-up"/></svg></a></nav><a class="button button-coral" href="#purchase">Начать обучение <svg class="icon"><use href="#arrow-up"/></svg></a><p>ART CLEAN EXPERT<br>Мастерство комбинированной чистки лица</p></dialog>
 
-<section class="home-workshop night" id="program" aria-labelledby="workshop-title">
-  <div class="container workshop-layout">
-    <figure class="workshop-visual"><img src="assets/elena-mediderma.webp" loading="lazy" decoding="async" width="880" height="1010" alt="Я с каталогом Mediderma, по которому объясняю выбор пилинга"></figure>
-    <div class="workshop-copy">
-      <p class="eyebrow"><i aria-hidden="true"></i> Программа курса</p><h2 id="workshop-title">Что будем<br><em>разбирать</em></h2>
-      <div class="lesson-samples" data-sampler>
-        <div class="sample-controls" aria-label="Темы уроков" hidden></div>
-        <article class="sample-view" data-label="Кожа"><h3>С чего начинается осмотр</h3><p>Покажу, как я различаю типы кожи на ощупь и что замечаю, когда кожа блестит, а клиент жалуется на стянутость.</p></article>
-        <article class="sample-view" data-label="Пилинги"><h3>Почему я выбираю эту кислоту</h3><p>На примерах Mediderma сравним миндальную, салициловую и гликолевую кислоты. Объясню, зачем смотрю на состав и pH.</p></article>
-        <article class="sample-view" data-label="Маска"><h3>Как снять маску одним пластом</h3><p>На модели вы увидите густоту смеси, движения шпателя и толщину края, за который я подхватываю маску.</p></article>
-      </div>
-      <a class="link-inline" href="program.html">Все 6 блоков и бонус ↗</a>
-    </div>
-  </div>
-</section>
+  <dialog id="enroll-dialog" class="enroll-dialog" aria-labelledby="enroll-title"><button class="close-button" data-close-dialog aria-label="Закрыть окно"><svg class="icon"><use href="#close"/></svg></button><p class="eyebrow">ART CLEAN EXPERT</p><h2 id="enroll-title">Давайте<br>начнём<span class="coral">.</span></h2><p class="enroll-description">Напишите мне в директ слово <strong>«КУРС»</strong> — я расскажу, как присоединиться к обучению.</p><div class="contact-box"><span>Мой профиль</span><strong>lena_kosmoc</strong><a class="button button-dark" href="https://www.instagram.com/lena_kosmoc/" target="_blank" rel="noopener noreferrer">Открыть профиль <svg class="icon"><use href="#arrow-up"/></svg></a><button class="button contact-copy" id="copy-contact">Скопировать ник <svg class="icon"><use href="#arrow"/></svg></button></div><p class="copy-status" aria-live="polite" id="copy-status"></p><p class="enroll-note">Курс — 6 999 ₽ · Доступ навсегда</p></dialog>
 
-<section class="container practice-invite reading" id="practice" aria-labelledby="practice-title">
-  <div class="practice-story"><p class="eyebrow"><i aria-hidden="true"></i> Практика</p><h2 id="practice-title">На <em><b class="model-count">7</b> моделях</em></h2><p>Одна и та же последовательность выглядит по-разному в кабинете. Я сняла свои руки крупно, чтобы можно было остановить запись и рассмотреть движение.</p>
-    <a class="lesson-preview" href="practice.html#mens-skin-video"><img src="assets/video/mens-skin.webp" width="90" height="105" alt="" loading="lazy"><span>Осмотр перед мужской чисткой<small>Смотреть фрагмент · 0:07</small></span><i class="play-icon" aria-hidden="true"></i></a>
-  </div>
-  <nav class="practice-contents" aria-label="Темы практических разборов">
-    <a href="practice.html#face"><strong>Чистка лица</strong><small>Проблемная, комбинированная кожа и кожа без высыпаний</small></a>
-    <a href="practice.html#body"><strong>Мужская чистка и спина</strong><small>Работа со щетиной и отдельный протокол для спины</small></a>
-    <a id="intimate" href="practice.html#intimate"><strong>Чистка интимной зоны</strong><small>Отдельный практический урок</small></a>
-    <a href="practice.html#alginate"><strong>Альгинатная маска</strong><small>От замешивания до снятия</small></a>
-    <a href="program.html#peeling"><strong>Жёлтый ретиноевый пилинг</strong><small>Бонус за быструю покупку</small></a>
-  </nav>
-</section>
-
-<section class="home-outcomes" id="system" aria-labelledby="outcomes-title"><div class="container outcome-spread" id="outcomes">
-  <figure><img src="assets/peel-selection.webp" width="1120" height="840" alt="Показываю средства Mediderma во время урока" loading="lazy"></figure>
-  <div><h2 id="outcomes-title">Что изменится<br><em>на приёме</em></h2><ul><li>Сможете объяснить клиенту, что видите при осмотре и почему меняете протокол.</li><li>Разберётесь, как различать открытый комедон и милиум.</li><li>Научитесь выбирать и сочетать кислоты с учётом состояния кожи.</li></ul></div>
-</div></section>
-
-<section class="home-author night" id="author" aria-labelledby="author-title"><div class="container author-spread">
-  <figure class="author-still"><img src="assets/elena-black-studio.webp" width="970" height="1300" loading="lazy" alt="Мой портрет в чёрном жакете с косметикой для работы"></figure>
-  <div class="author-intro"><p class="eyebrow"><i aria-hidden="true"></i> Обо мне</p><h2 id="author-title">Я Елена<br><em>Климова</em></h2>
-    <p>Я работаю косметологом 13 лет. В начале практики клиентка сказала мне: «Лена, я не увидела результата». С этого разговора я стала пересматривать, как выбираю пилинг.</p>
-    <p>На курсе показываю протоколы, по которым сама принимаю клиентов.</p><a class="link-inline" href="author.html">Моя история ↗</a>
-  </div>
-</div></section>
-
-<section class="course-reviews container" id="reviews" aria-labelledby="reviews-title"><h2 id="reviews-title">Отзывы клиенток</h2><p>Здесь появятся отзывы моих клиенток после процедур.</p></section>
-
-<section class="container home-enroll reading" id="enroll" aria-labelledby="enroll-title">
-  <div><h2 id="enroll-title">Как проходит<br><em>обучение</em></h2><p>Я присылаю доступ к записям в закрытом сообществе ВКонтакте либо в Telegram. Короткую теорию и полные процедуры на моделях можно пересматривать в своём темпе. Доступ остаётся навсегда.</p></div>
-  <div class="home-enroll-action"><strong>6 999 ₽</strong><p>Напишите мне в директ слово «КУРС». Я расскажу, как записаться и оплатить обучение, в том числе через «Долями».</p><a class="btn" href="enroll.html">Условия и запись <span aria-hidden="true">↗</span></a></div>
-</section>
-</main><footer class="foot"><div class="container foot-inner">
-    <a class="brand" href="index.html" aria-label="Art Clean Expert, главная"><img src="assets/ac-monogram.svg?v=a554717190" width="40" height="40" alt=""><span class="brand-name" lang="en">Art Clean <span>Expert</span></span></a>
-    <nav class="foot-nav" aria-label="Разделы сайта"><a href="index.html" aria-current="page">О курсе</a>
-<a href="program.html">Программа</a>
-<a href="practice.html">Практика</a>
-<a href="author.html">Обо мне</a>
-<a href="enroll.html">Запись</a></nav>
-    <a class="foot-contact" href="https://www.instagram.com/lena_kosmoc/" target="_blank" rel="noopener noreferrer">Мой профиль @lena_kosmoc</a>
-  </div></footer>
-</body></html>
+  <dialog id="reviews-dialog" class="reviews-dialog" aria-labelledby="reviews-dialog-title"><div class="reviews-dialog-heading"><div><p class="eyebrow">Сообщения клиентов</p><h2 id="reviews-dialog-title">Оригиналы отзывов</h2></div><button class="close-button" data-close-dialog aria-label="Закрыть отзывы"><svg class="icon"><use href="#close"/></svg></button></div><img src="assets/reviews.png" alt="Оригинальные сообщения клиентов после косметологических процедур" loading="lazy"><p>Отзывы о моей работе с клиентами.</p></dialog>
+</body>
+</html>
