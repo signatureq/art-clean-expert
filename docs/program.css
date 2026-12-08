@@ -1,4 +1,4 @@
-.syllabus-cover { background: #f3eaea; }
+.syllabus-cover { background: var(--dark); }
 .syllabus-opening {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
@@ -50,7 +50,7 @@
   margin: .55rem 0 0 2.35rem;
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: #b690a0;
+  text-decoration-color: currentColor;
   text-underline-offset: .24em;
 }
 
@@ -80,7 +80,7 @@
 }
 .syllabus-lesson:target h2 { color: var(--accent); }
 .syllabus-lesson .link-inline { display: inline-block; margin-top: .65rem; }
-.syllabus-bonus { background: #efe4e8; }
+.syllabus-bonus { background: var(--mist); }
 .syllabus-closing {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);

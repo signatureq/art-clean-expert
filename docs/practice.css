@@ -1,4 +1,4 @@
-.practice-opening { background: #f1e8e8; }
+.practice-opening { background: var(--dark); }
 .practice-opening-inner,
 .case-spread,
 .practice-materials {
@@ -39,7 +39,7 @@
   font-size: .99rem;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: #bba1ac;
+  text-decoration-color: currentColor;
   text-underline-offset: .27em;
 }
 .practice-guide nav a:hover { text-decoration-color: currentColor; }
@@ -94,7 +94,7 @@
 }
 .case-preface p { max-width: 43ch; margin-top: .8rem; }
 .practice-page .link-inline { display: inline-block; margin-top: .85rem; }
-.case-examples > div { padding-block: 1.15rem; border-top: 1px solid #dfcfd5; }
+.case-examples > div { padding-block: 1.15rem; border-top: 1px solid var(--line); }
 .case-examples > div:first-child { padding-top: 0; border-top: 0; }
 .case-examples > div:last-child { padding-bottom: 0; }
 .case-examples dt, .materials-copy h3 {
@@ -103,7 +103,7 @@
 }
 .case-examples dd { max-width: 58ch; margin-top: .42rem; }
 .case-examples div:target dt, .materials-copy div:target h3 { color: var(--accent); }
-.practice-zones { background: #f4edee; }
+.practice-zones { background: var(--mist); }
 
 .practice-materials {
   align-items: center;
@@ -122,7 +122,7 @@
 .practice-bonus .bonus-label { color: var(--accent); font: italic 500 1.55rem/1.12 var(--serif); margin-bottom: .5rem; }
 .practice-bonus h2 { font-size: clamp(2rem,3.8vw,4rem); }
 .practice-bonus > div + div p { color: var(--muted); max-width: 48ch; }
-.practice-enrollment { background: #eedfe4; }
+.practice-enrollment { background: var(--mist); }
 .practice-enrollment-inner {
   display: flex;
   align-items: center;
@@ -153,3 +153,10 @@
   .practice-still img { aspect-ratio: 2; }
   .practice-enrollment-inner { flex-direction: column; align-items: start; }
 }
+.mask-study { margin:0; padding:clamp(23px,3.8vw,52px); color:#f7f7f2; background:#242628; border-radius:4px 44px 4px 4px; display:grid; grid-template-columns:1fr 1fr; gap:30px 20px; }
+.mask-study figcaption { grid-column:1/-1; font-weight:500; font-size:clamp(1.05rem,1.8vw,1.5rem); letter-spacing:-.03em; }
+.edge-sample { display:grid; gap:9px; font-size:.84rem; color:#d5d6d1; }
+.edge-sample i { display:block; height:26px; background:#f2f1e9; }
+.thin-edge i { clip-path:polygon(0 28%,35% 28%,100% 92%,100% 100%,0 100%); }
+.even-edge i { clip-path:polygon(0 28%,98% 28%,100% 35%,100% 100%,0 100%); }
+.even-edge { color:#fff; }

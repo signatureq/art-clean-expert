@@ -1,8 +1,8 @@
 /* Editorial layouts for the four course reading pages. */
 .inside {
   --inside-blush: #f7eaf0;
-  --inside-line: #e6d9df;
-  --inside-purple: #794d70;
+  --inside-line: var(--line);
+  --inside-purple: var(--accent);
   color: var(--ink, #33282d);
   font-family: var(--sans, "Rubik", sans-serif);
 }
@@ -124,7 +124,7 @@
 .inside .cabinet-print img { object-position: 50% 8%; }
 
 /* One price and one direct contact route, followed by open answers. */
-.inside .enroll-intro { background: radial-gradient(ellipse at 75% 50%, #f2e3ec, #fcf6f7 42%, transparent 76%); }
+.inside .enroll-intro { background: var(--dark); }
 .inside .enroll-spread { grid-template-columns: 1.18fr .82fr; min-height: clamp(24rem, 39vw, 35rem); }
 .inside .inside-price { width: 100%; max-width: 24rem; justify-self: center; padding: clamp(2.6rem, 5vw, 4.3rem) 1.1rem; border-radius: 51% 49% 47% 53% / 47% 46% 54% 53%; color: #432e3d; background: #ecd6e3; text-align: center; }
 .inside .inside-price > p:first-child { font-size: .94rem; font-weight: 500; }

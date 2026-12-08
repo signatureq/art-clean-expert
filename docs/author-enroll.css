@@ -1,5 +1,5 @@
 .author-page { --author-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
-.author-cover { background: #f0e8e2; }
+.author-cover { background: var(--dark); }
 .author-cover-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
@@ -46,7 +46,7 @@
 }
 .author-prose p + p { margin-top: .8rem; }
 .author-prose .link-inline { display: inline-block; margin-top: 1.2rem; }
-.author-chapter { background: #f2e9e9; padding-block: clamp(2.5rem, 4.35vw, 4.5rem); }
+.author-chapter { background: var(--mist); padding-block: clamp(2.5rem, 4.35vw, 4.5rem); }
 .author-chapter h2 { margin-bottom: clamp(1.6rem, 3.4vw, 3rem); }
 .author-observations { padding-left: 0; list-style: none; counter-reset: observation; }
 .author-observations li {
@@ -55,7 +55,7 @@
   grid-template-columns: 2rem minmax(0, .82fr) minmax(0, 1.12fr);
   gap: clamp(1rem, 3.3vw, 3.3rem);
   align-items: baseline;
-  border-top: 1px solid #d6c6c8;
+  border-top: 1px solid var(--line);
   padding-block: clamp(1.15rem, 2vw, 2rem);
 }
 .author-observations li::before {
@@ -118,7 +118,7 @@
 .enroll-page .enrollment-offer .btn { margin: 1.25rem 0 .65rem; }
 .enroll-page .enrollment-offer .enrollment-message { font-size: .96rem; line-height: 1.45; }
 .enroll-page .answers-spread { padding-block: clamp(2.8rem, 4.4vw, 4.6rem); }
-.enroll-example { background: #f2e9e9; }
+.enroll-example { background: var(--mist); }
 .enroll-example header p { max-width: 35ch; margin-top: 1rem; color: var(--muted); }
 .enrollment-path { list-style: decimal-leading-zero; padding-left: 2rem; }
 .enrollment-path li { padding-left: .55rem; }
@@ -149,4 +149,13 @@
   .enroll-page .enrollment-price { font-size: 4.25rem; }
   .enroll-page .enrollment-offer .btn { margin-top: .9rem; }
   .enroll-page .enrollment-facts > div { grid-template-columns: 6rem minmax(0,1fr); gap: .7rem; }
+}
+.library-preview { padding-block:clamp(2.6rem,5vw,5rem); }
+.library-preview header { display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:2rem; }
+.library-preview header p { max-width:42ch; color:var(--muted); }
+.library-lessons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2.4vw,36px); margin-top:1.55rem; }
+.library-lessons img { width:100%; height:auto; border-radius:4px; }
+@media(max-width:700px) {
+  .library-preview header { grid-template-columns:1fr; gap:.7rem; }
+  .library-lessons { grid-template-columns:1fr; max-width:420px; }
 }

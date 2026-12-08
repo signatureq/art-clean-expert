@@ -56,3 +56,46 @@ for (const video of lessonVideos) {
     }
   });
 }
+
+const preview = document.querySelector('.film-dialog');
+if (preview && typeof preview.showModal === 'function') {
+  const trigger = document.querySelector('[data-open-film]');
+  const player = preview.querySelector('video');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    preview.showModal();
+    player.play().catch(() => { /* Native controls allow manual playback. */ });
+  });
+  preview.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !document.fullscreenElement) {
+      event.preventDefault();
+      preview.close();
+    }
+  });
+  preview.querySelector('.close-film').addEventListener('click', () => preview.close());
+  preview.addEventListener('click', event => {
+    if (event.target !== preview) return;
+    const rect = preview.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) preview.close();
+  });
+  preview.addEventListener('close', () => { player.pause(); trigger.focus({ preventScroll:true }); });
+}
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const element = entry.target;
+      element.classList.add(element.matches('figure') ? 'reveal-photo' : 'reveal-in');
+      observer.unobserve(element);
+    }
+  }, { threshold:0.08 });
+  const targets = [
+    '.audience-list article', 'main section h2', '.practice-contents a', '.author-still',
+    '.outcome-spread figure', '.workshop-visual', '.lesson-film', '.case-examples > div',
+    '.author-observations li', '.enrollment-path li', '.home-enroll-action', '.mask-study'
+  ];
+  document.querySelectorAll(targets.join(',')).forEach(element => observer.observe(element));
+}

@@ -1,18 +1,28 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const pages = [
-  { id: 'index', title: 'Мастерство комбинированной чистки лица', nav: 'О курсе', description: 'На моём курсе по комбинированной чистке лица я показываю все восемь этапов на семи реальных моделях.' },
+  { id: 'index', title: 'Мастерство комбинированной чистки лица', nav: 'О курсе', description: 'На моём курсе по комбинированной чистке лица я показываю все восемь этапов на 7 реальных моделях.' },
   { id: 'program', title: 'Программа курса', nav: 'Программа', description: 'Я собрала шесть учебных блоков о комбинированной чистке и отдельный урок о жёлтом пилинге.', layout: 'program.css' },
-  { id: 'practice', title: 'Практика на моделях', nav: 'Практика', description: 'На семи моделях я показываю восемь этапов чистки крупным планом. Сравните мою работу с разными состояниями кожи, мужскую чистку и чистку спины.', layout: 'practice.css' },
-  { id: 'author', title: 'Обо мне', nav: 'Обо мне', description: 'Я lena_kosmoc, практикующий косметолог со стажем 13 лет. Рассказываю, как отзывы клиенток помогли мне пересмотреть выбор пилингов и чему я теперь учу на курсе.', layout: 'author-enroll.css' },
+  { id: 'practice', title: 'Практика на моделях', nav: 'Практика', description: 'На 7 моделях я показываю восемь этапов чистки крупным планом. Сравните мою работу с разными состояниями кожи, мужскую чистку и чистку спины.', layout: 'practice.css' },
+  { id: 'author', title: 'Обо мне', nav: 'Обо мне', description: 'Я Елена Климова, практикующий косметолог со стажем 13 лет. Рассказываю, как отзывы клиенток помогли мне пересмотреть выбор пилингов и чему я теперь учу на курсе.', layout: 'author-enroll.css' },
   { id: 'enroll', title: 'Формат обучения и запись', nav: 'Запись', description: 'Рассказываю, как проходит мой курс ART CLEAN EXPERT, что входит в стоимость и как записаться через директ.', layout: 'author-enroll.css' },
 ];
 
 const siteName = 'Art Clean Expert';
-const brandMark = 'assets/ac-monogram.svg';
+async function assetUrl(name) {
+  const bytes = await readFile(path.join(root, 'docs', name));
+  const version = createHash('sha256').update(bytes).digest('hex').slice(0, 10);
+  return name + '?v=' + version;
+}
+
+const brandMark = await assetUrl('assets/ac-monogram.svg');
+const commonStyle = await assetUrl('style.css');
+const insideStyle = await assetUrl('interior.css');
+const script = await assetUrl('main.js');
 function brand() {
   return `<a class="brand" href="index.html" aria-label="${siteName}, главная"><img src="${brandMark}" width="40" height="40" alt=""><span class="brand-name" lang="en">Art Clean <span>Expert</span></span></a>`;
 }
@@ -58,12 +68,12 @@ for (const page of pages) {
   const html = `<!doctype html>
 <html lang="ru"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf8f6"><meta name="description" content="${page.description}">
+  <meta name="theme-color" content="#151618"><meta name="description" content="${page.description}">
   <title>${page.id === 'index' ? siteName + ' — ' + page.title : page.title + ' — ' + siteName}</title>
   <link rel="icon" href="${brandMark}" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">${page.layout ? `<link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="${page.layout}">` : ''}
-  ${portraitStyle}<script src="main.js" defer></script>
+  <link rel="stylesheet" href="${commonStyle}">${page.layout ? `<link rel="stylesheet" href="${insideStyle}"><link rel="stylesheet" href="${await assetUrl(page.layout)}">` : ''}
+  ${portraitStyle}<script src="${script}" defer></script>
 </head><body class="route-${page.id}" id="top">${header(page.id)}
 <main id="main">${content}</main>${footer(page.id)}
 </body></html>\n`;
