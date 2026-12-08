@@ -116,6 +116,7 @@ img { display: block; max-width: 100%; }
 .home-enroll h2 { font-size: clamp(2.45rem,4.2vw,4.3rem); }
 .home-enroll p { margin-top: 10px; color: var(--muted); }
 .course-audience { padding-block: clamp(45px,5.6vw,86px); }
+.course-audience h2,.audience-close { text-align: center; }
 .course-audience h2 { font-size: clamp(2.15rem,3.8vw,3.6rem); }
 .course-audience h2 em { color: var(--accent); }
 .audience-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px,6vw,88px); margin-block: clamp(22px,2.4vw,36px); }
@@ -128,6 +129,8 @@ img { display: block; max-width: 100%; }
 .home-outcomes { background: #f2eee6; }
 .outcomes-layout,.course-system,.course-reviews { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); align-items: start; gap: 8%; padding-block: clamp(44px,5vw,76px); }
 .course-system { border-top: 1px solid #ddd6ca; align-items: center; }
+.course-system h2 { margin-bottom: clamp(1rem,1.8vw,1.5rem); }
+.course-system img { display: block; justify-self: center; width: min(100%, 33rem); height: auto; }
 .course-system p,.outcomes-copy p { max-width: 58ch; font-size: clamp(1.05rem,1.4vw,1.2rem); line-height: 1.55; }
 .outcomes-copy p + p { margin-top: .9em; }
 .course-reviews { align-items: center; }
