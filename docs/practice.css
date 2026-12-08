@@ -83,6 +83,7 @@
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.lesson-film figcaption small { display: block; color: var(--muted); margin-bottom: .2rem; }
 .case-preface h2, .materials-copy h2 {
   max-width: 16ch;
   font-size: clamp(2.35rem, 3.8vw, 4rem);
@@ -116,9 +117,11 @@
   object-fit: cover;
   object-position: center;
 }
-.materials-copy > div { margin-top: 1.25rem; }
-.materials-copy > div + div { border-top: 1px solid var(--inside-line); padding-top: 1.2rem; }
 .materials-copy p { max-width: 58ch; margin-top: .4rem; }
+.practice-bonus { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1fr); align-items: center; gap: clamp(2.4rem,8vw,8rem); padding-block: clamp(2rem,4vw,4rem); border-top: 1px solid var(--inside-line); }
+.practice-bonus .bonus-label { color: var(--accent); font: italic 500 1.55rem/1.12 var(--serif); margin-bottom: .5rem; }
+.practice-bonus h2 { font-size: clamp(2rem,3.8vw,4rem); }
+.practice-bonus > div + div p { color: var(--muted); max-width: 48ch; }
 .practice-enrollment { background: #eedfe4; }
 .practice-enrollment-inner {
   display: flex;
@@ -135,7 +138,7 @@
 .practice-enrollment-inner .btn { flex: 0 0 auto; }
 
 @media (max-width: 46rem) {
-  .practice-opening-inner, .case-spread, .practice-zones .case-spread, .practice-materials {
+  .practice-opening-inner, .case-spread, .practice-zones .case-spread, .practice-materials, .practice-bonus {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
