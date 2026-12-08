@@ -1,6 +1,7 @@
 for (const sampler of document.querySelectorAll('[data-sampler]')) {
   const controls = sampler.querySelector('.sample-controls');
   const panels = Array.from(sampler.querySelectorAll('.sample-view'));
+  const photo = sampler.closest('.workshop-layout').querySelector('.workshop-visual img');
   controls.hidden = false;
   controls.setAttribute('role', 'tablist');
   const tabs = panels.map((panel, index) => {
@@ -18,6 +19,9 @@ for (const sampler of document.querySelectorAll('[data-sampler]')) {
     return tab;
   });
   function show(selected) {
+    const { photo: src, alt } = panels[selected].dataset;
+    photo.setAttribute('src', src);
+    photo.alt = alt;
     tabs.forEach((tab, index) => {
       const active = selected === index;
       tab.tabIndex = active ? 0 : -1;
