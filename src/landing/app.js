@@ -49,15 +49,15 @@
       src: 'assets/mens-skin.mp4',
       poster: 'assets/lesson-mens.jpg',
       captions: 'assets/mens-skin.vtt',
-      label: 'Фрагмент урока: работа с мужской кожей',
-      caption: 'Пример видео на курсе · мужская кожа'
+      label: 'Осмотр кожи перед мужской чисткой',
+      caption: 'Осмотр перед мужской чисткой · 0:07'
     },
     ultrasound: {
       src: 'assets/scrubber.mp4',
       poster: 'assets/lesson-ultrasound.jpg',
       captions: 'assets/scrubber.vtt',
-      label: 'Фрагмент урока: ультразвуковая чистка',
-      caption: 'Пример видео на курсе · ультразвук'
+      label: 'Ультразвуковая чистка у крыла носа',
+      caption: 'Ультразвук у крыла носа · 0:11'
     }
   };
   const player = document.getElementById('course-video');
@@ -100,7 +100,7 @@
       ]);
       status.textContent = 'Ник скопирован. Напишите мне слово «КУРС».';
     } catch {
-      status.textContent = 'Ник выделен: lena_kosmoc. Скопируйте его вручную или откройте профиль.';
+      status.textContent = 'Скопируйте lena_kosmoc вручную или откройте мой профиль.';
       const nickname = document.querySelector('.contact-box strong');
       const selection = window.getSelection();
       if (selection && nickname) {

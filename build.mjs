@@ -44,8 +44,8 @@ index = versionedLink(index, 'script', 'src', 'app.js');
 
 const redirects = [
   { file: 'program.html', anchor: 'program', title: 'Программа курса', link: 'Посмотреть программу моего курса' },
-  { file: 'practice.html', anchor: 'practice', title: 'Практика на моделях', link: 'Посмотреть, как я показываю практику' },
-  { file: 'author.html', anchor: 'author', title: 'Обо мне', link: 'Перейти к рассказу обо мне' },
+  { file: 'practice.html', anchor: 'practice', title: 'Практика на моделях', link: 'Посмотреть практику на моделях' },
+  { file: 'author.html', anchor: 'author', title: 'Обо мне', link: 'Прочитать обо мне' },
   { file: 'enroll.html', anchor: 'purchase', title: 'Запись на курс', link: 'Перейти к записи на мой курс' },
 ];
 
