@@ -151,6 +151,7 @@ details>summary:hover .round-plus{background:rgba(125,125,110,.14)}
 .program-item[open]{background:#30332d;border-radius:20px;border-color:transparent;margin-top:6px;margin-bottom:6px}
 .program-item summary{display:grid;grid-template-columns:38px 1fr 36px;align-items:center;gap:14px;min-height:68px;font-size:clamp(20px,2vw,28px);line-height:1.25;letter-spacing:-.03em;padding:12px 0}
 .module-index{font-size:14px;letter-spacing:0;color:#a9ad9f}
+.module-topics{display:block;margin-top:6px;color:#c6cabe;font-size:clamp(15px,1.25vw,17px);line-height:1.45;letter-spacing:normal;text-wrap:pretty}
 .program-item .round-plus{color:#e6e8df}
 .module-content{padding:0 70px 26px 52px;display:flex;align-items:flex-end;justify-content:space-between;gap:35px}
 .module-content p{color:#c6cabe;font-size:17px;max-width:680px;line-height:1.6}
