@@ -65,7 +65,7 @@ button .icon,a .icon{pointer-events:none}
 .hero-subtitle{font-size:clamp(23px,2.4vw,36px);font-weight:400;line-height:1.15;letter-spacing:-.045em;max-width:570px;margin-top:25px}
 .hero-description{font-size:18px;line-height:1.5;color:#dadbd2;margin-top:18px}
 .hero-lesson{display:block;width:fit-content;margin-bottom:.4em;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:.2em;text-wrap:balance}
-#intimate{margin-top:.65em}
+.module-lesson-link{text-decoration:underline;text-underline-offset:.2em}
 .hero-cta{margin-top:27px;min-height:58px;padding:16px 30px;font-size:18px;gap:32px}
 .hero-note{color:#c6c7bd;margin-top:14px;font-size:15px}
 .hero-note span{padding:0 8px}
@@ -142,6 +142,20 @@ details>summary:hover .round-plus{background:rgba(125,125,110,.14)}
 .stage-pill{display:inline-block;background:var(--coral);border-radius:100px;padding:9px 24px;font-size:28px;letter-spacing:-.035em;line-height:1.3}
 .practice-detail>p{font-size:22px;line-height:1.4;letter-spacing:-.025em;margin:15px 0 14px}
 .practice-detail>.muted{display:block;font-size:16px;line-height:1.5}
+.intimate-lesson{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;
+  gap:clamp(24px,5vw,80px);margin-bottom:clamp(30px,4vw,62px);
+  padding:clamp(32px,4.2vw,64px) var(--pad);background:var(--peach);
+  border-radius:var(--radius) clamp(54px,8vw,116px) var(--radius) var(--radius);
+}
+.intimate-lesson .eyebrow{margin-bottom:12px}
+.intimate-lesson h2{font-size:clamp(36px,4.4vw,68px);text-wrap:balance}
+.intimate-copy{max-width:45ch;font-size:clamp(16px,1.4vw,20px)}
+.intimate-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:8px;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:.22em}
+.intimate-link .icon{width:18px;height:18px}
+@media(max-width:760px){
+  .intimate-lesson{grid-template-columns:1fr;gap:16px;padding:28px var(--pad) 22px}
+}
 .program{padding:48px var(--pad) 44px}
 .program-heading{display:grid;grid-template-columns:1.55fr 1fr;column-gap:70px;align-items:end;margin-bottom:28px}
 .program-heading .eyebrow{grid-column:1/-1;margin-bottom:20px}
